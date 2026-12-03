@@ -76,13 +76,15 @@ header {
 }
 
 /* ── Search (in header) ───────────────────────────────────────────────── */
-/* Full-width search input that stretches to fill remaining header space */
+/* Full-width search input that stretches to fill remaining header space.
+   Stretch, not center: a select with its native look turned off comes out
+   a few pixels shorter than a text input, so it takes the input's height. */
 
 .header-search {
   flex: 1;
   min-width: 0;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 1rem;
 }
 
