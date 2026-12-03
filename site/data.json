@@ -1,5 +1,133 @@
 [
   {
+    "id": "heating-theres-strong-demand-from-uk-residents-for-more-information-about-whether-they-can-get-these-measures-in-their-homes",
+    "headline": "There's strong demand from UK residents for more information about whether they can get these measures in their homes",
+    "status": "Done",
+    "campaign": "Heating",
+    "relevant_cities": [],
+    "tags": [
+      "Polling",
+      "Energy Bills",
+      "Bar Chart",
+      "Insulation"
+    ],
+    "png_files": [
+      "heating-theres-strong-demand-from-uk-residents-for-more-information-about-whether-they-can-get-these-measures-in-their-homes.png"
+    ],
+    "svg_files": [
+      "heating-theres-strong-demand-from-uk-residents-for-more-information-about-whether-they-can-get-these-measures-in-their-homes.svg"
+    ],
+    "published_link": "",
+    "data_source": "",
+    "data_link": "",
+    "last_updated": "2026-12-03",
+    "image_text": "THERE'S FROM UK RESIDENTS FOR MORE INFORMATION ABOUT WHETHER THEY CAN GET THESE MEASURES IN THEIR HOMES. STRONG DEMAND 53% INTERESTED IN FINDING OUT MORE ABOUT ELIGIBILITY FOR SUPPORT WITH HOME ENERGY IMPROVEMENTS 25% NEITHER INTERESTED NOR UNINTERESTED 15% UNINTERESTED 8% DON T KNOW",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/heating-theres-strong-demand-from-uk-residents-for-more-information-about-whether-they-can-get-these-measures-in-their-homes.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/heating-theres-strong-demand-from-uk-residents-for-more-information-about-whether-they-can-get-these-measures-in-their-homes.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "heating-the-government-has-schemes-that-can-help-with-insulation-and-energy-efficiency-improvements",
+    "headline": "The government has schemes that can help with insulation and energy-efficiency improvements",
+    "status": "Done",
+    "campaign": "Heating",
+    "relevant_cities": [],
+    "tags": [
+      "Polling",
+      "Energy Bills",
+      "Donut Chart",
+      "Insulation"
+    ],
+    "png_files": [
+      "heating-the-government-has-schemes-that-can-help-with-insulation-and-energy-efficiency-improvements.png"
+    ],
+    "svg_files": [
+      "heating-the-government-has-schemes-that-can-help-with-insulation-and-energy-efficiency-improvements.svg"
+    ],
+    "published_link": "",
+    "data_source": "",
+    "data_link": "",
+    "last_updated": "2026-12-03",
+    "image_text": "THE GOVERNMENT HAS SCHEMES THAT CAN HELP WITH INSULATION AND ENERGY-EFFICIENCY IMPROVEMENTS, BUT MANY PEOPLE HAVEN'T HEARD OF THEM HEARD A LOT 12% DON T KNOW 11% HEARD A LITTLE 39% HAVE NOT HEARD 38%",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/heating-the-government-has-schemes-that-can-help-with-insulation-and-energy-efficiency-improvements.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/heating-the-government-has-schemes-that-can-help-with-insulation-and-energy-efficiency-improvements.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "heating-people-are-concerned-about-household-bills-in-every-region-of-the-uk",
+    "headline": "People are concerned about household bills in every region of the UK",
+    "status": "Done",
+    "campaign": "Heating",
+    "relevant_cities": [],
+    "tags": [
+      "Map",
+      "Choropleth",
+      "Polling",
+      "Energy Bills"
+    ],
+    "png_files": [
+      "heating-people-are-concerned-about-household-bills-in-every-region-of-the-uk.png"
+    ],
+    "svg_files": [
+      "heating-people-are-concerned-about-household-bills-in-every-region-of-the-uk.svg"
+    ],
+    "published_link": "",
+    "data_source": "",
+    "data_link": "",
+    "last_updated": "2026-12-03",
+    "image_text": "SCOTLAND 64% NORTHERN IRELAND SAMPLE SIZE TOO SMALL NORTHERN ENGLAND 57% WALES 74% SOUTHERN ENGLAND 67% LONDON 61% MIDLANDS 62% PEOPLE ARE CONCERNED ABOUT HOUSEHOLD BILLS IN EVERY REGION OF THE UK",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/heating-people-are-concerned-about-household-bills-in-every-region-of-the-uk.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/heating-people-are-concerned-about-household-bills-in-every-region-of-the-uk.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "heating-most-people-are-worried-about-household-energy-bills",
+    "headline": "Most people are worried about household energy bills",
+    "status": "Done",
+    "campaign": "Heating",
+    "relevant_cities": [],
+    "tags": [
+      "Pie Chart",
+      "Insulation",
+      "Energy Bills",
+      "Polling"
+    ],
+    "png_files": [
+      "heating-most-people-are-worried-about-household-energy-bills.png"
+    ],
+    "svg_files": [
+      "heating-most-people-are-worried-about-household-energy-bills.svg"
+    ],
+    "published_link": "",
+    "data_source": "",
+    "data_link": "",
+    "last_updated": "2026-12-03",
+    "image_text": "MOST PEOPLE ARE WORRIED ABOUT HOUSEHOLD ENERGY BILLS What can the government do about it? SWIPE TO FIND OUT WORRIED 63% NOT WORRIED 31% DON T KNOW 6%",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/heating-most-people-are-worried-about-household-energy-bills.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/heating-most-people-are-worried-about-household-energy-bills.svg"
+    ],
+    "text_extracted": true
+  },
+  {
     "id": "mayoral-transport-targets-climate-3",
     "headline": "Climate 3",
     "status": "Done",
