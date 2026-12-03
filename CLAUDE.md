@@ -101,6 +101,15 @@ All four phases of the migration are complete:
   (so `ev-sales` doesn't swallow `ev-sales-by-country`), complete pairs are never
   touched, and an ambiguous tie is left alone. Pairs found this way are flagged in
   the form so a wrong match is visible rather than silent
+- Grouping is per folder: the page sends each file's path within the drop
+  (a `paths` form field alongside `files`, from `entry.fullPath` /
+  `webkitRelativePath`). It used to send bare filenames, so a drop of several
+  carousels — each with its own `00_Cover.png` — became one item holding every
+  carousel's cover (staged as `00_Cover-2.png`, `-3`, …). Suffix pairing stays
+  within a folder too. The one cross-folder pairing is for exports that split
+  formats into `png/` and `svg/` folders: an exact name that is unique on both
+  sides, flagged in the form (`paired_across_folders`). Items are ordered folder
+  by folder, and the folder is shown before the filename
 - Dropped files are staged in `data/batches/<batch_id>/` (gitignored) with a
   `batch.json` holding the grouping and progress; state is on disk, not in memory,
   so a closed tab or Flask reload doesn't lose a half-finished batch

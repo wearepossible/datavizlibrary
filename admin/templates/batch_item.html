@@ -18,7 +18,7 @@
 <div class="wizard-header">
   <div>
     <h1>Item {{ index + 1 }} <span class="count">of {{ total }}</span></h1>
-    <div class="wizard-filename">{{ item.stem }}</div>
+    <div class="wizard-filename">{% if item.folder %}{{ item.folder }} / {% endif %}{{ item.stem }}</div>
   </div>
   <div class="wizard-progress">
     <div class="progress-track">
@@ -72,6 +72,12 @@
     {% if not item.png_files or not item.svg_files %}
       <div class="preview-warn">
         No matching {{ 'PNG' if not item.png_files else 'SVG' }} was dropped for this one.
+      </div>
+    {% elif item.paired_across_folders %}
+      <div class="preview-note">
+        Paired across folders — the PNG ({{ item.paired_across_folders[0] or 'top level' }})
+        and SVG ({{ item.paired_across_folders[1] or 'top level' }}) share a name.
+        Skip if they aren't the same chart.
       </div>
     {% elif item.paired_by_name %}
       <div class="preview-note">

@@ -35,7 +35,7 @@ import threading
 import time
 import uuid
 from datetime import date
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 
 import boto3
@@ -472,11 +472,12 @@ def stems_look_like_one_chart(a, b):
 
 
 def pair_groups_by_name(groups):
-    """Merge PNG-only and SVG-only groups that name the same chart.
+    """Merge PNG-only and SVG-only groups in one folder that name the same chart.
 
-    Runs after files have been grouped by identical filename, and only
-    considers groups still missing their other half — so a pair that already
-    matched exactly is never broken up or added to.
+    Groups are keyed (folder, normalised stem).  Runs after files have been
+    grouped by identical filename, and only considers groups still missing
+    their other half — so a pair that already matched exactly is never broken
+    up or added to.
 
     Where a PNG could join more than one SVG, the longest (most specific)
     stem wins; an exact tie is left alone, since attaching a chart's image to
@@ -491,14 +492,15 @@ def pair_groups_by_name(groups):
 
     merges = {}  # PNG-only key -> the SVG-only key it joins
     for png_key in png_only:
+        folder, stem = png_key
         matches = sorted(
-            (k for k in svg_only if stems_look_like_one_chart(png_key, k)),
-            key=len,
+            (k for k in svg_only if k[0] == folder and stems_look_like_one_chart(stem, k[1])),
+            key=lambda k: len(k[1]),
             reverse=True,
         )
         if not matches:
             continue
-        if len(matches) > 1 and len(matches[0]) == len(matches[1]):
+        if len(matches) > 1 and len(matches[0][1]) == len(matches[1][1]):
             continue  # equally plausible candidates — don't guess
         merges[png_key] = matches[0]
 
@@ -513,6 +515,29 @@ def pair_groups_by_name(groups):
         if len(png_group["stem"]) < len(svg_group["stem"]):
             svg_group["stem"] = png_group["stem"]
 
+    return groups
+
+
+def pair_groups_across_folders(groups):
+    """Merge a PNG-only and an SVG-only group with the same name in different folders.
+
+    For exports that put each format in a folder of its own (png/chart.png +
+    svg/chart.svg).  Only an exact name that is unique on both sides is
+    paired: the same name turning up in several folders is the very case of
+    different charts that share one (every carousel has a "00_Cover").
+
+    Mutates and returns `groups`."""
+    by_name = {}
+    for key, g in groups.items():
+        if bool(g["png_files"]) != bool(g["svg_files"]):
+            by_name.setdefault(key[1], {"png": [], "svg": []})[
+                "png" if g["png_files"] else "svg"].append(key)
+    for name, sides in by_name.items():
+        if len(sides["png"]) == 1 and len(sides["svg"]) == 1:
+            png_group = groups.pop(sides["png"][0])
+            svg_group = groups[sides["svg"][0]]
+            svg_group["png_files"].extend(png_group["png_files"])
+            svg_group["paired_across_folders"] = [png_group["folder"], svg_group["folder"]]
     return groups
 
 
@@ -780,15 +805,24 @@ def batch():
 def batch_upload():
     """Receive dropped files, group them into items, and start a batch.
 
-    Files are grouped by filename stem (ignoring case, separators and
-    punctuation), so `chart.png` and `chart.svg` become one item.  Leftovers
-    are then paired by containment, which catches the common case of a PNG
-    exported with a suffix its SVG doesn't have (`chart.svg` + `chart@2x.png`).
-    Anything still unpaired becomes an item on its own.
+    Files are grouped by folder and filename stem (ignoring case, separators
+    and punctuation), so `chart.png` and `chart.svg` become one item, while
+    `carousel-1/cover.png` and `carousel-2/cover.png` stay apart.  Leftovers
+    are then paired by containment within their folder, which catches the
+    common case of a PNG exported with a suffix its SVG doesn't have
+    (`chart.svg` + `chart@2x.png`), and then by identical name across folders
+    (`png/chart.png` + `svg/chart.svg`).  Anything still unpaired becomes an
+    item on its own.
 
     Returns JSON with the URL of the first item.
     """
-    files = [f for f in request.files.getlist("files") if f and f.filename]
+    files = request.files.getlist("files")
+    # Each file's path within the drop ("carousel-1/cover.png"), sent
+    # alongside it; a drop of loose files has none, so use the filename
+    paths = request.form.getlist("paths")
+    if len(paths) != len(files):
+        paths = [f.filename for f in files]
+    files = [(f, path) for f, path in zip(files, paths) if f and f.filename]
     if not files:
         return jsonify({"error": "No files received."}), 400
 
@@ -798,9 +832,10 @@ def batch_upload():
 
     groups = {}
     ignored = []
-    for f in files:
-        # Folder drops send paths like "subdir/chart.png" — keep the leaf only
+    for f, path in files:
+        path = PurePosixPath(path.replace("\\", "/").strip("/"))
         original = Path(f.filename.replace("\\", "/")).name
+        folder = "" if str(path.parent) == "." else str(path.parent)
         ext = Path(original).suffix.lower()
         if ext not in BATCH_EXTENSIONS:
             ignored.append(original)
@@ -821,9 +856,10 @@ def batch_upload():
         # secure_filename() strips the very characters that mark an export
         # suffix (@, spaces), and the sanitised name is only needed on disk.
         stem = Path(original).stem
-        key = normalise_stem(stem) or Path(safe).stem.lower()
+        key = (folder, normalise_stem(stem) or Path(safe).stem.lower())
         group = groups.setdefault(key, {
             "stem": stem,
+            "folder": folder,
             "png_files": [],
             "svg_files": [],
         })
@@ -834,9 +870,10 @@ def batch_upload():
         return jsonify({"error": "None of those files were PNGs or SVGs."}), 400
 
     pair_groups_by_name(groups)
+    pair_groups_across_folders(groups)
 
     items = []
-    for key in sorted(groups):
+    for key in sorted(groups):  # folder by folder, then by name
         item = groups[key]
         item["status"] = "pending"      # pending | saved | skipped
         item["record_id"] = None

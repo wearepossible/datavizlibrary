@@ -27,7 +27,7 @@
     <a href="{{ url_for('edit', record_id=item.record_id) }}" class="record-row">
       <div class="record-info">
         <div class="record-headline">{{ item.headline }}</div>
-        <div class="record-meta"><span>{{ item.stem }}</span></div>
+        <div class="record-meta"><span>{% if item.folder %}{{ item.folder }} / {% endif %}{{ item.stem }}</span></div>
       </div>
     </a>
   </div>
@@ -43,7 +43,7 @@
     <div class="record-row-wrap">
       <a href="{{ url_for('batch_item', batch_id=state.id, index=loop.index0) }}" class="record-row">
         <div class="record-info">
-          <div class="record-headline">{{ item.stem }}</div>
+          <div class="record-headline">{% if item.folder %}{{ item.folder }} / {% endif %}{{ item.stem }}</div>
           <div class="record-meta"><span>{{ 'skipped' if item.status == 'skipped' else 'not looked at' }} — click to fill in</span></div>
         </div>
       </a>

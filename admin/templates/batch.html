@@ -16,9 +16,9 @@
     <div class="dropzone-icon">↓</div>
     <div class="dropzone-title">Drop PNGs and SVGs here</div>
     <div class="dropzone-hint">
-      Whole folders work too. Files sharing a name (<code>chart.png</code> +
-      <code>chart.svg</code>) are treated as one record; anything unpaired
-      becomes its own. You'll be asked about each one in turn.
+      Whole folders work too. Files sharing a name in the same folder
+      (<code>chart.png</code> + <code>chart.svg</code>) are treated as one
+      record; anything unpaired becomes its own. You'll be asked about each one in turn.
     </div>
     <button type="button" class="btn-secondary" id="browse-btn">Choose files</button>
   </div>
@@ -67,7 +67,7 @@ const statusLabel = document.getElementById('upload-label');
 const progressBar = document.getElementById('progress-bar');
 
 document.getElementById('browse-btn').addEventListener('click', () => fileInput.click());
-fileInput.addEventListener('change', () => upload(Array.from(fileInput.files)));
+fileInput.addEventListener('change', () => upload(Array.from(fileInput.files).map(withPath)));
 
 ['dragenter', 'dragover'].forEach(evt => {
   dropzone.addEventListener(evt, e => {
@@ -99,15 +99,23 @@ dropzone.addEventListener('drop', async e => {
     for (const entry of entries) await walkEntry(entry, files);
     upload(files);
   } else {
-    upload(Array.from(e.dataTransfer.files || []));
+    upload(Array.from(e.dataTransfer.files || []).map(withPath));
   }
 });
+
+// A file and the folder path it was dropped with ("carousel-1/cover.png").
+// The path goes to the server alongside the file: charts in different folders
+// can share a name (every carousel has a "00_Cover"), and only the folder
+// tells them apart.
+function withPath(file) {
+  return { file, path: file.webkitRelativePath || file.name };
+}
 
 // Recursively collect files from a dropped file/directory entry
 async function walkEntry(entry, out) {
   if (entry.isFile) {
     const file = await new Promise(res => entry.file(res, () => res(null)));
-    if (file) out.push(file);
+    if (file) out.push({ file, path: entry.fullPath.replace(/^\//, '') });
     return;
   }
   if (!entry.isDirectory) return;
@@ -121,7 +129,7 @@ async function walkEntry(entry, out) {
 }
 
 function upload(files) {
-  const keep = files.filter(f => /\.(png|svg)$/i.test(f.name));
+  const keep = files.filter(f => /\.(png|svg)$/i.test(f.file.name));
   if (!keep.length) {
     statusBox.hidden = false;
     statusLabel.textContent = 'No PNG or SVG files in that drop.';
@@ -130,7 +138,10 @@ function upload(files) {
   }
 
   const form = new FormData();
-  keep.forEach(f => form.append('files', f, f.name));
+  keep.forEach(f => {
+    form.append('files', f.file, f.file.name);
+    form.append('paths', f.path);
+  });
 
   const xhr = new XMLHttpRequest();
   xhr.open('POST', '{{ url_for("batch_upload") }}');
