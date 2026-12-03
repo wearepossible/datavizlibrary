@@ -16,6 +16,13 @@ let defaultRecords = [];
 // across visits so the choice sticks.
 let sortOrder = localStorage.getItem("dvl_sort") || "shuffle";
 
+// Each record's position in data.json.  The admin tool adds new records at
+// the top, so a lower position means added more recently.  The date sorts use
+// it to break ties: a whole batch is often dated the same day, and without it
+// those records kept the page load's random shuffle — a different order on
+// every refresh.
+const positionInData = new Map();
+
 // Fields searched when the user types a query.  image_text contains OCR /
 // SVG-extracted text from chart images, enabling full-text search across
 // axis labels, titles, and annotations.
@@ -36,6 +43,7 @@ async function init() {
   const data = await resp.json();
 
   allRecords = data;
+  data.forEach((record, i) => positionInData.set(record, i));
 
   // Default grid shows only records with images.  Shuffle once per page
   // load so switching sort back to random doesn't reshuffle underfoot.
@@ -139,7 +147,9 @@ function onSort(e) {
 /**
  * Order records by last_updated, newest or oldest first.
  * Dates are ISO (YYYY-MM-DD), so they sort correctly as plain strings.
- * Records with no date keep their existing order and go last either way —
+ * Records with the same date are ordered by when they were added, in the
+ * same direction: newest first puts the one added last at the top.
+ * Records with no date go last either way (ordered by when they were added) —
  * an undated record isn't old, we just don't know when it's from.
  */
 function sortRecords(records) {
@@ -149,7 +159,11 @@ function sortRecords(records) {
   const dated = records.filter((r) => r.last_updated);
   const undated = records.filter((r) => !r.last_updated);
 
-  dated.sort((a, b) => direction * a.last_updated.localeCompare(b.last_updated));
+  // Lower position = added more recently, so newest first wants it ascending
+  const byAdded = (a, b) => -direction * (positionInData.get(a) - positionInData.get(b));
+
+  dated.sort((a, b) => direction * a.last_updated.localeCompare(b.last_updated) || byAdded(a, b));
+  undated.sort(byAdded);
   return [...dated, ...undated];
 }
 

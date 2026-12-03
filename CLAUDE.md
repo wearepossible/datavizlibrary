@@ -41,6 +41,13 @@ All four phases of the migration are complete:
 - Sort control: random (default), newest first, oldest first — sorts on
   `last_updated` and applies to search results as well as the default grid;
   the choice is remembered in localStorage (`dvl_sort`)
+- Records sharing a date are ordered by when they were added (position in
+  data.json, where the admin tool inserts new records at the top), in the same
+  direction as the sort. Ties used to keep the page load's random shuffle, so a
+  batch — usually all dated the same day — came out in a different order on
+  every refresh
+- `index.html` loads `app.js?v=N`: bump N when app.js changes, or browsers
+  (local preview included) keep running the old copy
 
 ### Phase 3b: Build admin tool — DONE
 - Local Flask app at `http://localhost:5001`
