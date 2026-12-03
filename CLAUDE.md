@@ -50,20 +50,30 @@ All four phases of the migration are complete:
   built from campaigns already in use, so typing a new name and pressing Enter
   (or clicking Add) is the only way to introduce one. Enter is intercepted
   there: as a plain text input inside the form it used to submit the record,
-  which is what happened to anyone who typed a new campaign name and hit Enter
+  which is what happened to anyone who typed a new campaign name and hit Enter.
+  Ticked campaigns move to the top of the list (live, as they're ticked), and
+  the filter box stays pinned while the list scrolls
+- Last Updated has a "today" link (`data-today` buttons, handled in admin.js)
 - Records list has the same date sort as the public site, but defaults to
   data.json order ("Recently added") rather than random; remembered in
-  localStorage (`dvl_admin_sort`)
+  localStorage (`dvl_admin_sort`). Each row shows its last updated date top right
 - One-click deploy: reads the text out of any chart still missing it, then
   commits + pushes to trigger a Netlify rebuild
 
 ### Phase 3d: Finder launchers — DONE
 - The admin tool is macOS-local, and opening a terminal to start it was the main
   friction in day-to-day use
-- `Dataviz Admin.command` — double-clickable: finds a Python (project venv, else
-  `python3`), installs missing deps, starts the server, opens the browser.
-  Detects an already-running instance and just opens the tab instead of failing
-  on a bound port
+- `Dataviz Admin.command` — double-clickable: sets up Python, starts the
+  server, opens the browser. Detects an already-running instance and just opens
+  the tab instead of failing on a bound port
+- Both launchers source `admin/python_env.sh`, which always runs the tool from
+  the project's own `venv/` (or an existing `.venv/`): created with `python3` on
+  first run, requirements installed into it, rebuilt if its base Python has
+  gone. They used to fall back to bare `python3`, and that broke when Homebrew
+  moved to Python 3.15 (2026-11): Homebrew's Python refuses `pip install`
+  (PEP 668), and the packages stayed behind with the old version. The
+  LaunchAgent can't repair a broken venv itself; double-clicking either
+  launcher does. `venv/` is gitignored by the `.gitignore` Python writes inside it
 - `Start Admin at Login.command` — double-clickable toggle that installs/removes
   a LaunchAgent (`org.wearepossible.datavizadmin`) so the tool runs from login
   and `localhost:5001` is a bookmark. Logs to `~/Library/Logs/datavizadmin.log`;
@@ -92,7 +102,8 @@ All four phases of the migration are complete:
 - Per item: image preview, headline pre-filled from the filename, all other
   fields optional, and a Skip button
 - Campaign and status carry over to the next item; tags/cities/data source/data
-  link/date get "copy previous" buttons instead (deliberate — those vary per chart)
+  link/date get "prev" buttons instead (deliberate — those vary per chart);
+  hovering one shows the value it would copy
 - Likely duplicates are flagged (filename match, or filename slug matching a
   record id) but never auto-skipped
 - **No text extraction in the batch flow** — it was tried (a "Text found in the
@@ -201,6 +212,7 @@ project/
 │   └── update_urls.py      # Phase 2b: generate site/data.json with public R2 URLs
 ├── admin/
 │   ├── admin.py            # Local Flask admin tool (add/edit/delete/batch/deploy)
+│   ├── python_env.sh       # Launchers' shared Python setup (creates/repairs venv/)
 │   ├── static/
 │   │   ├── admin.css       # Admin interface styles
 │   │   ├── admin.js        # Shared form JS (autocomplete + campaign filter)

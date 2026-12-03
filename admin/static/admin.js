@@ -6,7 +6,20 @@
  *   - setupAutocomplete()    suggestions for comma-separated fields
  *   - setupCampaignSelect()  filter box + "add a new campaign" for the
  *                            campaign checkbox list
+ *   - data-today buttons     fill a date input with today's date
  */
+
+// A button with data-today="<input id>" fills that date input with today.
+// Built from local date parts: toISOString() is UTC, and would give
+// yesterday's date in the first hour of a British Summer Time day.
+document.addEventListener('click', function (e) {
+  const button = e.target.closest('[data-today]');
+  if (!button) return;
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById(button.dataset.today).value =
+    now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+});
 
 // Autocomplete for a comma-separated input (Tags, Cities).
 // Suggestions match the text after the last comma, so several values can be
@@ -84,6 +97,24 @@ function setupCampaignSelect(selectId) {
   toolbar.appendChild(addButton);
   select.insertBefore(toolbar, select.firstChild);
 
+  // Ticked campaigns sit at the top, so what's selected is visible without
+  // scrolling; the rest keep their original order below them.
+  const labels = Array.from(select.querySelectorAll('.checkbox-label'));
+
+  function tickedFirst() {
+    const isTicked = label => label.querySelector('input').checked;
+    labels.filter(isTicked)
+      .concat(labels.filter(label => !isTicked(label)))
+      .forEach(label => select.appendChild(label));
+  }
+
+  select.addEventListener('change', function (e) {
+    if (e.target.name !== 'campaign') return;
+    tickedFirst();
+    // Follow a newly ticked box up to where it went
+    if (e.target.checked) select.scrollTop = 0;
+  });
+
   /** Find an existing checkbox for this campaign name, ignoring case. */
   function existingCheckbox(name) {
     return Array.from(select.querySelectorAll('input[name="campaign"]'))
@@ -97,7 +128,7 @@ function setupCampaignSelect(selectId) {
     });
   }
 
-  /** Add a campaign to the list, ticked, at the top where it can be seen. */
+  /** Add a campaign to the list, ticked. */
   function addCampaign(name) {
     const label = document.createElement('label');
     label.className = 'checkbox-label';
@@ -115,7 +146,7 @@ function setupCampaignSelect(selectId) {
     label.appendChild(checkbox);
     label.append(' ' + name + ' ');
     label.appendChild(flag);
-    toolbar.insertAdjacentElement('afterend', label);
+    labels.unshift(label);
   }
 
   // Typing a name that already exists just ticks it, so Enter is safe to
@@ -133,6 +164,8 @@ function setupCampaignSelect(selectId) {
 
     input.value = '';
     applyFilter('');   // un-hide everything so the ticked box is visible
+    tickedFirst();
+    select.scrollTop = 0;
     input.focus();
   }
 
@@ -148,4 +181,6 @@ function setupCampaignSelect(selectId) {
   });
 
   addButton.addEventListener('click', commit);
+
+  tickedFirst();
 }

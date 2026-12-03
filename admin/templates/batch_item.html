@@ -4,7 +4,7 @@
    Every field except Headline is optional, and Skip moves on without saving
    anything.  Fields that tend to repeat across a batch (campaign, status,
    data source, date) are carried over from the previously saved item; tags,
-   cities and the data link get a "copy previous" button instead, since those
+   cities and the data link get a "prev" button instead, since those
    are usually per-chart. #}
 
 {% extends "base.html" %}
@@ -92,19 +92,50 @@
           {% endfor %}
         </div>
       </div>
-      <div class="form-group">
-        <label for="status">Status</label>
-        <input type="text" id="status" name="status" list="status-list" value="{{ prev.get('status', '') }}">
-        <datalist id="status-list">
-          {% for s in statuses %}<option value="{{ s }}">{% endfor %}
-        </datalist>
+      <!-- The short fields stack beside the (tall) campaign list -->
+      <div>
+        <div class="form-group">
+          <label for="status">Status</label>
+          <input type="text" id="status" name="status" list="status-list" value="{{ prev.get('status', '') }}">
+          <datalist id="status-list">
+            {% for s in statuses %}<option value="{{ s }}">{% endfor %}
+          </datalist>
+        </div>
+
+        <div class="form-group">
+          <label for="last_updated">Last Updated
+            <button type="button" class="btn-inline" data-today="last_updated">today</button>
+            {% if prev.get('last_updated') %}
+            <button type="button" class="btn-inline" data-copy-to="last_updated" data-copy-value="{{ prev.last_updated }}" title="Copy from the previous item: {{ prev.last_updated }}">prev</button>
+            {% endif %}
+          </label>
+          <input type="date" id="last_updated" name="last_updated">
+        </div>
+
+        <div class="form-group">
+          <label for="data_source">Data Source
+            {% if prev.get('data_source') %}
+            <button type="button" class="btn-inline" data-copy-to="data_source" data-copy-value="{{ prev.data_source }}" title="Copy from the previous item: {{ prev.data_source }}">prev</button>
+            {% endif %}
+          </label>
+          <input type="text" id="data_source" name="data_source">
+        </div>
+
+        <div class="form-group">
+          <label for="data_link">Data Link
+            {% if prev.get('data_link') %}
+            <button type="button" class="btn-inline" data-copy-to="data_link" data-copy-value="{{ prev.data_link }}" title="Copy from the previous item: {{ prev.data_link }}">prev</button>
+            {% endif %}
+          </label>
+          <input type="url" id="data_link" name="data_link">
+        </div>
       </div>
     </div>
 
     <div class="form-group">
       <label for="tags">Tags <span class="hint">comma-separated</span>
         {% if prev.get('tags') %}
-        <button type="button" class="btn-inline" data-copy-to="tags" data-copy-value="{{ prev.tags }}">copy previous</button>
+        <button type="button" class="btn-inline" data-copy-to="tags" data-copy-value="{{ prev.tags }}" title="Copy from the previous item: {{ prev.tags }}">prev</button>
         {% endif %}
       </label>
       <input type="text" id="tags" name="tags">
@@ -114,45 +145,16 @@
     <div class="form-group">
       <label for="relevant_cities">Relevant Cities <span class="hint">comma-separated</span>
         {% if prev.get('relevant_cities') %}
-        <button type="button" class="btn-inline" data-copy-to="relevant_cities" data-copy-value="{{ prev.relevant_cities }}">copy previous</button>
+        <button type="button" class="btn-inline" data-copy-to="relevant_cities" data-copy-value="{{ prev.relevant_cities }}" title="Copy from the previous item: {{ prev.relevant_cities }}">prev</button>
         {% endif %}
       </label>
       <input type="text" id="relevant_cities" name="relevant_cities">
       <div class="autocomplete-suggestions" id="city-suggestions"></div>
     </div>
 
-    <div class="form-row">
-      <div class="form-group">
-        <label for="data_source">Data Source
-          {% if prev.get('data_source') %}
-          <button type="button" class="btn-inline" data-copy-to="data_source" data-copy-value="{{ prev.data_source }}">copy previous</button>
-          {% endif %}
-        </label>
-        <input type="text" id="data_source" name="data_source">
-      </div>
-      <div class="form-group">
-        <label for="data_link">Data Link
-          {% if prev.get('data_link') %}
-          <button type="button" class="btn-inline" data-copy-to="data_link" data-copy-value="{{ prev.data_link }}">copy previous</button>
-          {% endif %}
-        </label>
-        <input type="url" id="data_link" name="data_link">
-      </div>
-    </div>
-
-    <div class="form-row">
-      <div class="form-group">
-        <label for="published_link">Published Link</label>
-        <input type="url" id="published_link" name="published_link">
-      </div>
-      <div class="form-group">
-        <label for="last_updated">Last Updated
-          {% if prev.get('last_updated') %}
-          <button type="button" class="btn-inline" data-copy-to="last_updated" data-copy-value="{{ prev.last_updated }}">copy previous</button>
-          {% endif %}
-        </label>
-        <input type="date" id="last_updated" name="last_updated">
-      </div>
+    <div class="form-group">
+      <label for="published_link">Published Link</label>
+      <input type="url" id="published_link" name="published_link">
     </div>
 
     <div class="form-actions wizard-actions">
@@ -176,7 +178,7 @@ document.addEventListener('DOMContentLoaded', function () {
   setupAutocomplete('relevant_cities', 'city-suggestions', {{ all_cities|tojson }});
   setupCampaignSelect('campaign-select');
 
-  // "copy previous" buttons for the per-chart fields
+  // "prev" buttons for the per-chart fields
   document.querySelectorAll('[data-copy-to]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       document.getElementById(btn.dataset.copyTo).value = btn.dataset.copyValue;

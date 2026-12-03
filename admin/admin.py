@@ -34,6 +34,7 @@ import tempfile
 import threading
 import time
 import uuid
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -104,6 +105,17 @@ app.secret_key = os.urandom(24)
 # default cap of 1000 form parts.  (Ignored by older Flask versions, which
 # don't enforce a limit at all.)
 app.config["MAX_FORM_PARTS"] = 20000
+
+
+@app.template_filter("short_date")
+def short_date(value):
+    """'2026-12-03' → '3 Dec 2026'.  Anything that isn't an ISO date is shown
+    as it is, so one odd value in data.json can't break the records list."""
+    try:
+        d = date.fromisoformat(value)
+    except (TypeError, ValueError):
+        return value
+    return f"{d.day} {d:%b %Y}"
 
 
 # ── Cross-site protection ───────────────────────────────────────────────

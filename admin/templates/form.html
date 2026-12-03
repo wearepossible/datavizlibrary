@@ -40,14 +40,37 @@
         {% endfor %}
       </div>
     </div>
-    <!-- Status: free text with datalist suggestions from existing values -->
-    <div class="form-group">
-      <label for="status">Status</label>
-      <input type="text" id="status" name="status" list="status-list"
-             value="{{ record.status if record else '' }}">
-      <datalist id="status-list">
-        {% for s in statuses %}<option value="{{ s }}">{% endfor %}
-      </datalist>
+    <!-- The short fields stack beside the (tall) campaign list -->
+    <div>
+      <!-- Status: free text with datalist suggestions from existing values -->
+      <div class="form-group">
+        <label for="status">Status</label>
+        <input type="text" id="status" name="status" list="status-list"
+               value="{{ record.status if record else '' }}">
+        <datalist id="status-list">
+          {% for s in statuses %}<option value="{{ s }}">{% endfor %}
+        </datalist>
+      </div>
+
+      <div class="form-group">
+        <label for="last_updated">Last Updated
+          <button type="button" class="btn-inline" data-today="last_updated">today</button>
+        </label>
+        <input type="date" id="last_updated" name="last_updated"
+               value="{{ record.last_updated if record else '' }}">
+      </div>
+
+      <div class="form-group">
+        <label for="data_source">Data Source</label>
+        <input type="text" id="data_source" name="data_source"
+               value="{{ record.data_source if record else '' }}">
+      </div>
+
+      <div class="form-group">
+        <label for="data_link">Data Link</label>
+        <input type="url" id="data_link" name="data_link"
+               value="{{ record.data_link if record else '' }}">
+      </div>
     </div>
   </div>
 
@@ -66,29 +89,10 @@
     <div class="autocomplete-suggestions" id="city-suggestions"></div>
   </div>
 
-  <div class="form-row">
-    <div class="form-group">
-      <label for="data_source">Data Source</label>
-      <input type="text" id="data_source" name="data_source"
-             value="{{ record.data_source if record else '' }}">
-    </div>
-    <div class="form-group">
-      <label for="data_link">Data Link</label>
-      <input type="url" id="data_link" name="data_link"
-             value="{{ record.data_link if record else '' }}">
-    </div>
-  </div>
-
   <div class="form-group">
     <label for="published_link">Published Link</label>
     <input type="url" id="published_link" name="published_link"
            value="{{ record.published_link if record else '' }}">
-  </div>
-
-  <div class="form-group">
-    <label for="last_updated">Last Updated</label>
-    <input type="date" id="last_updated" name="last_updated"
-           value="{{ record.last_updated if record else '' }}">
   </div>
 
   <!-- Image uploads — on edit, shows the current image with a "replace" hint -->

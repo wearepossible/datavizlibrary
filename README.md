@@ -45,7 +45,7 @@ python site/serve.py
 - **`Dataviz Admin.command`** — starts the admin tool and opens it in your browser. Keep the Terminal window it opens; closing that window stops the tool. If it's already running, it just opens the tab.
 - **`Start Admin at Login.command`** — sets the admin tool to start automatically at every login and stay running, so http://localhost:5001 is just a bookmark and there's nothing to launch. Double-click it again to turn that off.
 
-Either one installs the Python packages for you on first run.
+Either one sets up Python for you on first run: it creates a `venv/` folder in the project and installs the packages into it. If a Homebrew upgrade later removes the Python that `venv/` was built from, the next double-click rebuilds it. A login item that stops working after a Python upgrade comes back the same way: double-click either launcher.
 
 **From a terminal**, if you prefer:
 
@@ -96,6 +96,7 @@ project/
 │   └── update_urls.py      # Generate site/data.json with public image URLs
 ├── admin/                  # Local admin tool (Phase 3b)
 │   ├── admin.py            # Flask app: add/edit/delete records, batch upload, upload to R2
+│   ├── python_env.sh       # Launchers' shared setup: creates/repairs venv/, installs packages
 │   ├── static/
 │   │   ├── admin.css
 │   │   ├── admin.js        # Shared form behaviour (autocomplete, campaign filter)

@@ -64,31 +64,10 @@ if [ -f "$PLIST" ]; then
   finish 0
 fi
 
-# ── Find a Python to use (same order as Dataviz Admin.command) ──
-PYTHON=""
-for candidate in ".venv/bin/python" "venv/bin/python" "$(command -v python3 || true)"; do
-  if [ -n "$candidate" ] && [ -x "$candidate" ]; then
-    PYTHON="$(cd "$(dirname "$candidate")" && pwd)/$(basename "$candidate")"
-    break
-  fi
-done
-
-if [ -z "$PYTHON" ]; then
-  echo "Couldn't find Python 3 on this Mac."
-  echo "Install it with:  brew install python"
-  finish 1
-fi
-
-if ! "$PYTHON" -c "import flask, boto3, dotenv" >/dev/null 2>&1; then
-  echo "Installing the Python packages the admin tool needs (one-off)…"
-  echo
-  if ! "$PYTHON" -m pip install -r requirements.txt; then
-    echo
-    echo "That didn't work. Try:  $PYTHON -m pip install -r requirements.txt"
-    finish 1
-  fi
-  echo
-fi
+# ── Python: the project's own virtualenv, set up on first run ──
+# The LaunchAgent runs this virtualenv's Python by its full path.
+. admin/python_env.sh
+ensure_python || finish 1
 
 # ── Write the LaunchAgent ──
 # KeepAlive restarts the server if it ever exits, so the bookmark always

@@ -31,38 +31,12 @@ if curl -s -o /dev/null --max-time 2 "$URL"; then
   exit 0
 fi
 
-# ── Find a Python to use ──
-# Prefer a project virtualenv if there is one, else whatever python3 is on
-# PATH (Homebrew's, usually).
-PYTHON=""
-for candidate in ".venv/bin/python" "venv/bin/python" "$(command -v python3 || true)"; do
-  if [ -n "$candidate" ] && [ -x "$candidate" ]; then
-    PYTHON="$candidate"
-    break
-  fi
-done
-
-if [ -z "$PYTHON" ]; then
-  echo "Couldn't find Python 3 on this Mac."
-  echo "Install it with:  brew install python"
+# ── Python: the project's own virtualenv, set up on first run ──
+. admin/python_env.sh
+if ! ensure_python; then
   echo
   read -r -p "Press Return to close this window."
   exit 1
-fi
-
-# ── Check the Python dependencies are installed ──
-if ! "$PYTHON" -c "import flask, boto3, dotenv" >/dev/null 2>&1; then
-  echo "Some Python packages are missing. Installing them now (one-off)…"
-  echo
-  if ! "$PYTHON" -m pip install -r requirements.txt; then
-    echo
-    echo "That didn't work. Try running this by hand:"
-    echo "  $PYTHON -m pip install -r requirements.txt"
-    echo
-    read -r -p "Press Return to close this window."
-    exit 1
-  fi
-  echo
 fi
 
 # ── Warn about missing .env rather than failing later on upload ──

@@ -44,6 +44,7 @@
           {% if r.tags %}<span class="record-tags">{{ r.tags|join(', ') }}</span>{% endif %}
         </div>
       </div>
+      {% if r.last_updated %}<div class="record-date">{{ r.last_updated|short_date }}</div>{% endif %}
     </a>
   </div>
   {% endfor %}
