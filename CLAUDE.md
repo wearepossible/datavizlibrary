@@ -56,11 +56,14 @@ All four phases of the migration are complete:
   Ticked campaigns move to the top of the list (live, as they're ticked), and
   the filter box stays pinned while the list scrolls
 - Last Updated has a "today" link (`data-today` buttons, handled in admin.js)
+- Cmd/Ctrl+Enter saves the add/edit form (clicks the button, so an empty
+  headline is still refused)
 - Records list has the same date sort as the public site, but defaults to
   data.json order ("Recently added") rather than random; remembered in
   localStorage (`dvl_admin_sort`). Each row shows its last updated date top right
 - One-click deploy: reads the text out of any chart still missing it, then
-  commits + pushes to trigger a Netlify rebuild
+  commits, pulls anything new from GitHub, and pushes to trigger a Netlify
+  rebuild. An icon on the button shows what a deploy would do (Phase 3f)
 
 ### Phase 3d: Finder launchers — DONE
 - The admin tool is macOS-local, and opening a terminal to start it was the main
@@ -117,6 +120,9 @@ All four phases of the migration are complete:
   cleared on save/skip — so moving between items doesn't lose a half-filled
   form. Not saved for items merely viewed, or it would freeze the
   carried-over campaign/status as they were then
+- Cmd/Ctrl+Enter saves an item and moves on; on the finished-batch page it
+  presses Deploy, which still asks before pushing. Held-key repeats are
+  ignored there, so holding Cmd+Enter through the last item can't deploy
 - Likely duplicates are flagged (filename match, or filename slug matching a
   record id) but never auto-skipped
 - **No text extraction in the batch flow** — it was tried (a "Text found in the
@@ -149,6 +155,33 @@ All four phases of the migration are complete:
   next deploy re-reads the new chart
 - A deploy with nothing staged now reports "nothing to deploy" rather than
   looking like a git failure
+
+### Phase 3f: Sync status and pull-before-push — DONE
+- Both Deploy buttons (records list, finished batch) carry an icon for how
+  this Mac's copy compares with GitHub: ✓ up to date, ↑ changes to publish,
+  ↓ updates to pull, ⇅ both, ⚠ a conflict (both sides changed the same lines),
+  ⊘ GitHub unreachable. The button's tooltip says it in words, with the counts.
+  (It was first built as a separate status label beside the button; an icon on
+  the button was enough)
+- `GET /sync/status` returns it as JSON. GitHub is fetched at most once a
+  minute (`FETCH_INTERVAL`); the local side is re-read every time. The page
+  polls every 2 minutes, when the tab comes back into view, and when the
+  pointer moves onto the button
+- "Changes to publish" means commits not on GitHub or an uncommitted
+  `site/data.json` — other uncommitted files (code in progress) don't count
+- A conflict is predicted without touching anything: `git stash create`
+  snapshots the working tree as a commit, and `git merge-tree --write-tree`
+  trial-merges it with `@{u}` (exit code 1 = conflict). Needs git ≥ 2.38
+- Deploy now commits only `site/data.json` (anything else staged stays out),
+  fetches, `git pull --rebase --autostash` if behind, then pushes. It used to
+  push blindly, which failed whenever GitHub had a commit this Mac didn't
+- On a conflict the rebase is aborted and nothing is pushed: the records stay
+  in a commit on this Mac and the clash is left to sort out by hand. Offline,
+  the commit is kept and goes with the next deploy
+- Git runs with `GIT_TERMINAL_PROMPT=0` (no hanging on a password prompt under
+  the login item) and `GIT_OPTIONAL_LOCKS=0` (status checks never take the
+  index lock from git run by hand). `_git_lock` keeps a status check from
+  running while a deploy is using git; the endpoint answers `busy` instead
 
 ### Phase 4: Netlify deployment — DONE
 - Git repo with site files + JSON data (images on R2, not in repo)

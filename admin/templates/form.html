@@ -118,7 +118,9 @@
   </div>
 
   <div class="form-actions">
-    <button type="submit" class="btn-primary">{{ "Save Changes" if record else "Add Record" }}</button>
+    <button type="submit" class="btn-primary" id="save-button">
+      {{ "Save Changes" if record else "Add Record" }} <span class="key-hint">⌘↵</span>
+    </button>
     <a href="{{ url_for('index') }}" class="btn-secondary">Cancel</a>
   </div>
 </form>
@@ -131,6 +133,16 @@ document.addEventListener('DOMContentLoaded', function () {
   setupAutocomplete('tags', 'tag-suggestions', {{ all_tags|tojson }});
   setupAutocomplete('relevant_cities', 'city-suggestions', {{ all_cities|tojson }});
   setupCampaignSelect('campaign-select');
+
+  // Cmd/Ctrl+Enter saves, as on the batch form.  Clicking the button (rather
+  // than submitting the form directly) keeps the browser's check that the
+  // headline isn't empty.  Held-key repeats are ignored so one press saves once.
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !e.repeat) {
+      e.preventDefault();
+      document.getElementById('save-button').click();
+    }
+  });
 });
 </script>
 {% endblock %}

@@ -63,8 +63,10 @@
 <div class="form-actions">
   {% if saved %}
   <form method="post" action="{{ url_for('deploy') }}">
-    <button type="submit" class="btn-deploy btn-tall"
-            onclick="return confirm('Read the text in any new charts, then commit and push to the live site?')">Deploy to live site</button>
+    <button type="submit" class="btn-deploy btn-tall" id="deploy-button"
+            onclick="return confirm('Read the text in any new charts, then commit and push to the live site?')">
+      <span class="sync-icon" data-sync-status aria-hidden="true" hidden></span>Deploy to live site <span class="key-hint">⌘↵</span>
+    </button>
   </form>
   {% endif %}
   <a href="{{ url_for('batch') }}" class="btn-secondary">New batch</a>
@@ -74,4 +76,18 @@
             onclick="return confirm('Clear the dropped files for this batch? Saved records are kept.')">Clear dropped files</button>
   </form>
 </div>
+
+{% if saved %}
+<script>
+// Cmd/Ctrl+Enter presses Deploy, which still asks before pushing. Held-down
+// repeats are ignored: the last item is usually saved with Cmd+Enter, and
+// keeping it held shouldn't carry on into a deploy.
+document.addEventListener('keydown', function (e) {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !e.repeat) {
+    e.preventDefault();
+    document.getElementById('deploy-button').click();
+  }
+});
+</script>
+{% endif %}
 {% endblock %}

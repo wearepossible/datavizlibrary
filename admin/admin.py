@@ -1110,26 +1110,141 @@ def extract_missing_text():
     return " ".join(summary)
 
 
+# ── Sync with GitHub ──
+# The Deploy buttons show how this Mac's copy compares with GitHub: changes
+# here to publish, commits on GitHub to pull (pushed from another machine,
+# say), both, or both touching the same lines — a conflict.  Deploy pulls
+# before it pushes, and stops cleanly rather than half-merge a conflict.
+#
+# Asking GitHub means a `git fetch`, so it's done at most once a minute;
+# the local side is re-read on every check, so a saved record shows up as
+# "changes to publish" straight away.
+
+_git_lock = threading.Lock()   # one git operation at a time: status vs deploy
+_last_fetch = {"at": 0.0, "ok": False, "error": ""}
+FETCH_INTERVAL = 60
+
+# Never wait on a password prompt: under the login item there's no terminal
+# to answer it, and the request would just hang.  And keep the status checks
+# from taking git's index lock, so they never get in the way of git run by
+# hand in a terminal ("index.lock exists").
+GIT_ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0"}
+
+
+def git(*args, timeout=30):
+    return subprocess.run(("git",) + args, cwd=str(PROJECT_ROOT), capture_output=True,
+                          text=True, env=GIT_ENV, timeout=timeout)
+
+
+def fetch_from_github(force=False):
+    """Fetch, unless that was done in the last minute.  True if GitHub answered."""
+    now = time.time()
+    if force or now - _last_fetch["at"] >= FETCH_INTERVAL:
+        try:
+            result = git("fetch", "--quiet", timeout=20)
+            ok, error = result.returncode == 0, result.stderr.strip()
+        except subprocess.TimeoutExpired:
+            ok, error = False, "GitHub didn't answer within 20 seconds"
+        _last_fetch.update(at=now, ok=ok, error=error)
+    return _last_fetch["ok"]
+
+
+def ahead_behind():
+    """(commits here that GitHub lacks, commits on GitHub that this Mac lacks)"""
+    counts = git("rev-list", "--left-right", "--count", "HEAD...@{u}")
+    if counts.returncode:
+        raise RuntimeError(counts.stderr.strip() or "couldn't compare with GitHub")
+    ahead, behind = counts.stdout.split()
+    return int(ahead), int(behind)
+
+
+def would_conflict():
+    """Would bringing in GitHub's commits clash with what's changed here?
+
+    Answered by a trial merge that writes no files.  Uncommitted edits are in
+    the trial too: `git stash create` makes a commit of them without touching
+    the working tree or the stash list."""
+    snapshot = git("stash", "create").stdout.strip() or "HEAD"
+    return git("merge-tree", "--write-tree", snapshot, "@{u}").returncode == 1
+
+
+def sync_status(force_fetch=False):
+    """How this Mac compares with GitHub, for the Deploy buttons."""
+    reachable = fetch_from_github(force_fetch)
+    ahead, behind = ahead_behind()
+    uncommitted = bool(git("status", "--porcelain", "--", "site/data.json").stdout.strip())
+    to_push = ahead > 0 or uncommitted
+    to_pull = behind > 0
+    if to_push and to_pull:
+        state = "conflict" if would_conflict() else "both"
+    else:
+        state = "push" if to_push else "pull" if to_pull else "clean"
+    return {
+        "state": state,
+        "reachable": reachable,
+        "fetch_error": "" if reachable else _last_fetch["error"],
+        "ahead": ahead,
+        "behind": behind,
+        "uncommitted": uncommitted,
+        "checked_at": time.strftime("%H:%M", time.localtime(_last_fetch["at"])),
+    }
+
+
+@app.route("/sync/status")
+def sync_status_route():
+    """JSON for the status shown beside the Deploy buttons."""
+    # A deploy holds the lock while it runs git; don't queue up behind it
+    if not _git_lock.acquire(timeout=0.5):
+        return jsonify(state="busy")
+    try:
+        return jsonify(sync_status(force_fetch=request.args.get("refresh") == "1"))
+    except Exception as e:
+        return jsonify(state="error", message=str(e))
+    finally:
+        _git_lock.release()
+
+
 def git_publish():
-    """Commit and push site/data.json.  Returns (ok, message)."""
-    def run(*args):
-        return subprocess.run(args, cwd=str(PROJECT_ROOT), capture_output=True, text=True)
+    """Commit site/data.json, pull anything new from GitHub, then push.
 
-    add = run("git", "add", "site/data.json")
-    if add.returncode:
-        return False, f"git add failed: {add.stderr.strip()}"
+    Returns (ok, message).  If GitHub's commits clash with this Mac's, the
+    pull is undone and nothing is pushed: the records stay committed here,
+    safe, and the clash is left to be sorted out by hand."""
+    with _git_lock:
+        # Commit the records if they've changed — and only them: naming the
+        # file leaves anything else that's staged (code, say) out of it.
+        # Nothing to commit isn't a failure: there may still be something to
+        # pull, or earlier commits to push.
+        if git("diff", "--quiet", "HEAD", "--", "site/data.json").returncode:
+            commit = git("commit", "-m", "Update data.json via admin tool", "--", "site/data.json")
+            if commit.returncode:
+                return False, f"git commit failed: {(commit.stderr or commit.stdout).strip()}"
 
-    commit = run("git", "commit", "-m", "Update data.json via admin tool")
-    if commit.returncode:
-        # Nothing staged isn't a failure — the live site already matches
-        if "nothing to commit" in (commit.stdout + commit.stderr).lower():
-            return True, "Nothing to deploy — the live site is already up to date."
-        return False, f"git commit failed: {(commit.stderr or commit.stdout).strip()}"
+        if not fetch_from_github(force=True):
+            return False, ("Couldn't reach GitHub, so nothing was published. Your changes "
+                           f"are saved on this Mac and will go with the next deploy. ({_last_fetch['error']})")
 
-    push = run("git", "push")
-    if push.returncode:
-        return False, f"git push failed: {push.stderr.strip()}"
-    return True, "Deployed. Netlify rebuilds the site within a minute or two."
+        ahead, behind = ahead_behind()
+        pulled = ""
+        if behind:
+            # --autostash sets aside any other uncommitted edits (code, say)
+            # for the pull and puts them back afterwards
+            pull = git("pull", "--rebase", "--autostash", timeout=60)
+            if pull.returncode:
+                git("rebase", "--abort")
+                return False, ("This Mac and GitHub have both changed the same records, so "
+                               "nothing was published. Your changes are safe in a commit on "
+                               "this Mac; the clash needs sorting out by hand (git pull).")
+            pulled = f"Pulled {behind} update{'' if behind == 1 else 's'} from GitHub. "
+            ahead, _ = ahead_behind()
+
+        if not ahead:
+            return True, pulled + "Nothing to deploy — the live site is already up to date."
+
+        push = git("push", timeout=60)
+        if push.returncode:
+            return False, f"{pulled}git push failed: {push.stderr.strip()}"
+        return True, pulled + "Deployed. Netlify rebuilds the site within a minute or two."
 
 
 def run_deploy():
@@ -1141,7 +1256,7 @@ def run_deploy():
         # saved either way, and the next deploy will try them again.
         note = f"Couldn't read the chart text ({e}); deploying anyway."
 
-    set_deploy_state(step="Committing and pushing", done=0, total=0)
+    set_deploy_state(step="Publishing to GitHub", done=0, total=0)
     ok, message = git_publish()
     set_deploy_state(
         status="done" if ok else "error",

@@ -220,6 +220,20 @@ h1 .count {
   background: #2a9575;
 }
 
+/* GitHub sync status: an icon inside the Deploy buttons (set by admin.js),
+   with the details in the button's tooltip */
+.sync-icon {
+  display: inline-block;
+  min-width: 1em;
+  margin-right: 0.45em;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sync-icon[hidden] { display: none; }
+.sync-offline,
+.sync-error { opacity: 0.6; }
+
 /* ── Record list ───────────────────────────────────────────────────────── */
 /* Compact row-based list; each row links to the edit form */
 

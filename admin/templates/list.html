@@ -16,7 +16,7 @@
       <option value="oldest">Oldest first</option>
     </select>
     <form method="post" action="{{ url_for('deploy') }}" class="deploy-form">
-      <button type="submit" class="btn-deploy" onclick="return confirm('Read the text in any new charts, then commit and push to the live site?')">Deploy</button>
+      <button type="submit" class="btn-deploy" onclick="return confirm('Read the text in any new charts, then commit and push to the live site?')"><span class="sync-icon" data-sync-status aria-hidden="true" hidden></span>Deploy</button>
     </form>
   </div>
 </div>

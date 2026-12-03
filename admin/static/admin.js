@@ -246,3 +246,75 @@ function setupCampaignSelect(selectId) {
     },
   };
 }
+
+// ── Sync status on the Deploy buttons ──
+// How this Mac's copy compares with GitHub (and so with the live site, which
+// Netlify builds from it), as an icon on the button with the details in its
+// tooltip.  Checked on load, every two minutes, when the tab comes back into
+// view, and when the pointer moves onto the button (the server only asks
+// GitHub again if it's been a minute).
+(function setupSyncStatus() {
+  const icons = document.querySelectorAll('[data-sync-status]');
+  if (!icons.length) return;
+
+  // ︎ asks for the plain-text glyph, not the emoji
+  const STATES = {
+    clean:    ['✓',  'Live site up to date'],
+    push:     ['↑',  'Changes to publish'],
+    pull:     ['↓',  'Updates on GitHub to pull in'],
+    both:     ['⇅',  'Changes to publish, and updates on GitHub to pull in'],
+    conflict: ['⚠︎', 'Conflict with GitHub'],
+    offline:  ['⊘',  "Can't reach GitHub"],
+    error:    ['?',  "Couldn't check GitHub"],
+  };
+
+  function plural(n, word) { return `${n} ${word}${n === 1 ? '' : 's'}`; }
+
+  function details(s) {
+    const lines = [];
+    if (s.uncommitted) lines.push('Record changes on this Mac not yet published.');
+    if (s.ahead) lines.push(`${plural(s.ahead, 'commit')} on this Mac not yet on GitHub.`);
+    if (s.behind) lines.push(`${plural(s.behind, 'commit')} on GitHub not yet on this Mac — Deploy pulls ${s.behind === 1 ? 'it' : 'them'} in first.`);
+    if (s.state === 'conflict') lines.push('They change the same lines, so Deploy will stop before publishing and the clash needs sorting out by hand.');
+    if (!s.reachable) lines.push(`So this may be out of date. (${s.fetch_error})`);
+    lines.push(`Checked GitHub at ${s.checked_at}.`);
+    return lines.join('\n');
+  }
+
+  function show(s) {
+    let state = s.state, extra;
+    if (state === 'error') extra = s.message;
+    else {
+      if (!s.reachable) state = 'offline';
+      extra = details(s);
+    }
+    let [icon, label] = STATES[state];
+    if (state === 'offline' && (s.uncommitted || s.ahead)) label += ' · changes to publish';
+    icons.forEach(el => {
+      el.hidden = false;
+      el.className = `sync-icon sync-${state}`;
+      el.textContent = icon;
+      el.closest('button').title = `${label}\n\n${extra}`;
+    });
+  }
+
+  let timer;
+  function check() {
+    clearTimeout(timer);
+    fetch('/sync/status')
+      .then(r => r.json())
+      .then(s => {
+        // A deploy is using git just now: keep what's shown, look again soon
+        if (s.state === 'busy') { timer = setTimeout(check, 3000); return; }
+        show(s);
+        timer = setTimeout(check, 120000);
+      })
+      .catch(() => { timer = setTimeout(check, 120000); });
+  }
+
+  icons.forEach(el => el.closest('button').addEventListener('mouseenter', check));
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') check();
+  });
+  check();
+})();
