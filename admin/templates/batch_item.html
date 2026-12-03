@@ -147,7 +147,7 @@
     <div class="form-group">
       <label for="tags">Tags <span class="hint">comma-separated</span>
         {% if prev.get('tags') %}
-        <button type="button" class="btn-inline" data-copy-to="tags" data-copy-value="{{ prev.tags }}" title="Copy from the previous item: {{ prev.tags }}">prev</button>
+        <button type="button" class="btn-inline" data-copy-to="tags" data-copy-list data-copy-value="{{ prev.tags }}" title="Copy from the previous item: {{ prev.tags }}">prev</button>
         {% endif %}
       </label>
       <input type="text" id="tags" name="tags" value="{{ values.tags }}">
@@ -157,7 +157,7 @@
     <div class="form-group">
       <label for="relevant_cities">Relevant Cities <span class="hint">comma-separated</span>
         {% if prev.get('relevant_cities') %}
-        <button type="button" class="btn-inline" data-copy-to="relevant_cities" data-copy-value="{{ prev.relevant_cities }}" title="Copy from the previous item: {{ prev.relevant_cities }}">prev</button>
+        <button type="button" class="btn-inline" data-copy-to="relevant_cities" data-copy-list data-copy-value="{{ prev.relevant_cities }}" title="Copy from the previous item: {{ prev.relevant_cities }}">prev</button>
         {% endif %}
       </label>
       <input type="text" id="relevant_cities" name="relevant_cities" value="{{ values.relevant_cities }}">
@@ -194,7 +194,12 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-copy-to]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const input = document.getElementById(btn.dataset.copyTo);
-      input.value = btn.dataset.copyValue;
+      let value = btn.dataset.copyValue;
+      // Comma-separated fields end in ", " like an autocomplete pick does:
+      // ready for the next value, and nothing left for the suggestions
+      // (which the input event below triggers) to match against.
+      if ('copyList' in btn.dataset) value = value.replace(/[\s,]+$/, '') + ', ';
+      input.value = value;
       input.dispatchEvent(new Event('input', { bubbles: true }));
     });
   });
