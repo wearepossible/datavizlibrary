@@ -46,6 +46,9 @@ All four phases of the migration are complete:
   direction as the sort. Ties used to keep the page load's random shuffle, so a
   batch — usually all dated the same day — came out in a different order on
   every refresh
+- Each card shows its last updated date bottom right ("3 Dec 2026", as in the
+  admin list; formatted from the string, not via `Date`, to avoid a timezone
+  shifting the day). It wraps to its own line when the tags leave no room
 - `index.html` loads `app.js?v=N`: bump N when app.js changes, or browsers
   (local preview included) keep running the old copy
 

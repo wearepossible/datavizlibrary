@@ -197,6 +197,9 @@ function render(records) {
       const tags = (r.tags || [])
         .map((t) => `<span class="tag">${esc(t)}</span>`)
         .join("");
+      const date = r.last_updated
+        ? `<div class="card-date">${esc(shortDate(r.last_updated))}</div>`
+        : "";
 
       return `
       <div class="card" data-id="${esc(r.id)}">
@@ -204,7 +207,10 @@ function render(records) {
         <div class="card-body">
           <div class="card-title">${esc(r.headline)}</div>
           ${campaign}
-          <div class="card-tags">${tags}</div>
+          <div class="card-foot">
+            <div class="card-tags">${tags}</div>
+            ${date}
+          </div>
         </div>
       </div>`;
     })
@@ -295,6 +301,20 @@ function onKeydown(e) {
 }
 
 // ── Helpers ─────────────────────────────────────────────────────────────
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/**
+ * "2026-12-03" → "3 Dec 2026", as in the admin tool.  Read from the string
+ * rather than through Date, which would take it as UTC midnight and could
+ * show the day before west of Greenwich.  Anything else is shown as it is.
+ */
+function shortDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m || !MONTHS[m[2] - 1]) return iso;
+  return `${Number(m[3])} ${MONTHS[m[2] - 1]} ${m[1]}`;
+}
 
 /** Fisher-Yates shuffle — returns a new array in random order. */
 function shuffle(arr) {

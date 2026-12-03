@@ -165,6 +165,8 @@ main {
 /* Each card = image thumbnail + headline + campaign + tags */
 
 .card {
+  display: flex;          /* so the body can stretch and the date sit at the bottom */
+  flex-direction: column;
   background: #fff;
   border-radius: 0;
   overflow: hidden;
@@ -202,6 +204,9 @@ main {
 }
 
 .card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   padding: 0.75rem 1rem 1rem;
 }
 
@@ -226,10 +231,30 @@ main {
   margin-bottom: 0.35rem;
 }
 
+/* Tags on the left, last-updated date in the bottom right.  margin-top: auto
+   pushes the row to the foot of the card, so dates line up across a row of
+   cards whatever the length of their headlines.  Where the tags leave no
+   room (narrow cards on a phone) the date wraps to a line of its own, still
+   on the right, rather than being cut off. */
+.card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.3rem 0.5rem;
+  margin-top: auto;
+}
+
 .card-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
+}
+
+.card-date {
+  margin-left: auto;
+  font-size: 0.68rem;
+  color: #9a8fad;
+  white-space: nowrap;
 }
 
 .tag {
