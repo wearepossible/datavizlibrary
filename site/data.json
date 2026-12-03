@@ -1,5 +1,40 @@
 [
   {
+    "id": "green-lanes-casualties-green-lanes-fatal-serious-and-slight-injuries-over-time",
+    "headline": "Green Lanes FATAL SERIOUS and SLIGHT injuries over time",
+    "status": "Done",
+    "campaign": "Car Free Cities, Green Lanes Casualties",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Traffic Accidents",
+      "Traffic Fatalities",
+      "Green Lanes",
+      "Injuries",
+      "Stacked Bar Chart"
+    ],
+    "png_files": [
+      "green-lanes-casualties-green-lanes-fatal-serious-and-slight-injuries-over-time.png"
+    ],
+    "svg_files": [
+      "green-lanes-casualties-green-lanes-fatal-serious-and-slight-injuries-over-time.svg"
+    ],
+    "published_link": "",
+    "data_source": "Green Lanes Casualties",
+    "data_link": "https://docs.google.com/spreadsheets/d/1yyOSZqGpIEoOG5suMKzJkQPnhH921wB2OUBzG6x-2Cw/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "0 50 100 150 200 250 300 2017 2018 2019 2020 2021 2022 2023 2024 2025 FATAL , SERIOUS and SLIGHT injuries over time",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/green-lanes-casualties-green-lanes-fatal-serious-and-slight-injuries-over-time.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/green-lanes-casualties-green-lanes-fatal-serious-and-slight-injuries-over-time.svg"
+    ],
+    "text_extracted": true
+  },
+  {
     "id": "1000-parklets-kerbside-greening-parklets-top10-cta",
     "headline": "Parklets Top10 CTA",
     "status": "Done",
