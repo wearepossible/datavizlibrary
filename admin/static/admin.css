@@ -513,7 +513,8 @@ h1 .count {
   cursor: pointer;
 }
 
-.suggestion:hover {
+.suggestion:hover,
+.suggestion.active {
   background: #f0ecf3;
 }
 
@@ -893,8 +894,16 @@ h1 .count {
   text-decoration: underline;
 }
 
-.btn-inline + .btn-inline {
-  margin-left: 0.5rem;
+/* Same gap before every link in a label, so "Last Updated today prev" is
+   evenly spaced rather than wider between the two links */
+.form-group label .btn-inline {
+  margin-left: 0.25rem;
+}
+
+/* "prev all" sits at the right-hand end of the headline's label */
+.btn-copy-all {
+  float: right;
+  font-size: 0.72rem;
 }
 
 .wizard-form {

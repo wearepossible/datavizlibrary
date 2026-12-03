@@ -26,17 +26,47 @@ document.addEventListener('click', function (e) {
 // Autocomplete for a comma-separated input (Tags, Cities).
 // Suggestions match the text after the last comma, so several values can be
 // entered in one field, and values already entered are excluded.
+// Up/Down move through the suggestions, Enter takes the highlighted one and
+// Escape closes them.  With nothing highlighted, Enter does what it always
+// did (submits the form), so it only changes meaning once you've arrowed
+// into the list.
 function setupAutocomplete(inputId, suggestionsId, options) {
   const input = document.getElementById(inputId);
   const container = document.getElementById(suggestionsId);
   if (!input || !container) return;
+
+  let active = -1;   // index of the highlighted suggestion, -1 for none
+
+  function close() {
+    container.innerHTML = '';
+    active = -1;
+  }
+
+  function highlight(index) {
+    const items = container.querySelectorAll('.suggestion');
+    active = index;
+    items.forEach((item, i) => item.classList.toggle('active', i === index));
+    if (items[index]) items[index].scrollIntoView({ block: 'nearest' });
+  }
+
+  // Replace the value being typed (after the last comma) with the pick,
+  // ready for the next one
+  function pick(m) {
+    const lastComma = input.value.lastIndexOf(',');
+    const prefix = lastComma >= 0 ? input.value.substring(0, lastComma + 1) + ' ' : '';
+    input.value = prefix + m + ', ';
+    close();
+    input.focus();
+    // Counts as an edit (for drafts); with nothing after the comma it opens nothing
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
 
   input.addEventListener('input', function () {
     const value = this.value;
     const lastComma = value.lastIndexOf(',');
     const current = (lastComma >= 0 ? value.substring(lastComma + 1) : value).trim().toLowerCase();
 
-    container.innerHTML = '';
+    close();
     if (current.length < 1) return;
 
     const existing = value.substring(0, lastComma >= 0 ? lastComma : 0)
@@ -46,24 +76,41 @@ function setupAutocomplete(inputId, suggestionsId, options) {
       o.toLowerCase().includes(current) && !existing.includes(o.toLowerCase())
     ).slice(0, 8);
 
-    matches.forEach(m => {
+    matches.forEach((m, i) => {
       const div = document.createElement('div');
       div.className = 'suggestion';
       div.textContent = m;
       div.addEventListener('mousedown', function (e) {
         e.preventDefault(); // Keep focus on input
-        const prefix = lastComma >= 0 ? value.substring(0, lastComma + 1) + ' ' : '';
-        input.value = prefix + m + ', ';
-        container.innerHTML = '';
-        input.focus();
+        pick(m);
       });
+      div.addEventListener('mousemove', () => highlight(i));
       container.appendChild(div);
     });
   });
 
+  input.addEventListener('keydown', function (e) {
+    const items = container.querySelectorAll('.suggestion');
+    if (!items.length) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      highlight(Math.min(active + 1, items.length - 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      highlight(Math.max(active - 1, -1));
+    } else if (e.key === 'Enter' && active >= 0 && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault();   // take the suggestion, don't submit the form
+      e.stopPropagation();
+      pick(items[active].textContent);
+    } else if (e.key === 'Escape') {
+      close();
+    }
+  });
+
   // Hide suggestions on blur, after a delay so clicks register first
   input.addEventListener('blur', function () {
-    setTimeout(() => container.innerHTML = '', 200);
+    setTimeout(close, 200);
   });
 }
 
@@ -86,7 +133,7 @@ function setupCampaignSelect(selectId) {
 
   const input = document.createElement('input');
   input.type = 'text';
-  input.placeholder = 'Filter, or type a new campaign';
+  input.placeholder = 'Filter, or add new with Enter';
   input.className = 'multiselect-filter';
 
   const addButton = document.createElement('button');

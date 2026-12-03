@@ -4,7 +4,7 @@
    Every field except Headline is optional, and Skip moves on without saving
    anything.  Campaign and status, which rarely change within a batch, are
    carried over from the previously saved item; the per-chart fields get a
-   "prev" button instead.  An item that's already saved shows its record,
+   "prev" button instead, and "prev all" copies everything but the headline.  An item that's already saved shows its record,
    and saving it again edits that record (`values` comes from
    batch_form_values() in admin.py).
 
@@ -84,15 +84,19 @@
   <!-- ── Right: the questions ── -->
   <form method="post" class="record-form wizard-form" id="item-form">
     <div class="form-group">
-      <label for="headline">Headline *{% if not record %} <span class="hint">from the filename — edit it</span>{% endif %}</label>
+      <label for="headline">Headline{% if not record %} <span class="hint">from the filename — edit it</span>{% endif %}
+        {% if prev.values()|select|list %}
+        <button type="button" class="btn-inline btn-copy-all" id="copy-all"
+                title="Copy everything but the headline from the previous item">prev all</button>
+        {% endif %}
+      </label>
       <input type="text" id="headline" name="headline" value="{{ values.headline }}" required autofocus>
     </div>
 
     <div class="form-row">
       <div class="form-group">
         <label>Campaign
-          {% if not record and prev.campaign %}<span class="hint">(carried over)</span>{% endif %}
-          <span class="hint">— type a new name and press Enter to add one</span>
+          {% if not record and prev.campaign %}<span class="hint">carried over</span>{% endif %}
         </label>
         <div class="multiselect" id="campaign-select">
           {% for c in campaigns %}
@@ -165,7 +169,11 @@
     </div>
 
     <div class="form-group">
-      <label for="published_link">Published Link</label>
+      <label for="published_link">Published Link
+        {% if prev.get('published_link') %}
+        <button type="button" class="btn-inline" data-copy-to="published_link" data-copy-value="{{ prev.published_link }}" title="Copy from the previous item: {{ prev.published_link }}">prev</button>
+        {% endif %}
+      </label>
       <input type="url" id="published_link" name="published_link" value="{{ values.published_link }}">
     </div>
 
@@ -203,6 +211,18 @@ document.addEventListener('DOMContentLoaded', function () {
       input.dispatchEvent(new Event('input', { bubbles: true }));
     });
   });
+
+  // "prev all": campaign and status, then every field with a "prev" button.
+  // The buttons go last, as their input events are what save the draft.
+  const copyAll = document.getElementById('copy-all');
+  if (copyAll) {
+    const prev = {{ prev|tojson }};
+    copyAll.addEventListener('click', function () {
+      campaigns.setTicked(prev.campaign || []);
+      document.getElementById('status').value = prev.status || '';
+      document.querySelectorAll('[data-copy-to]').forEach(btn => btn.click());
+    });
+  }
 
   // ── Drafts ──
   // What's typed here is kept in localStorage until the item is saved or

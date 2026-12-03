@@ -939,7 +939,7 @@ def batch_item(batch_id, index):
         item["headline"] = headline
         # Campaign and status are pre-filled on the next item (they rarely
         # change within a batch); the rest are remembered only so the next
-        # item can offer a "prev" button.
+        # item can offer "prev" buttons (and "prev all", which copies the lot).
         state["prev"] = {
             "campaign": request.form.getlist("campaign"),
             "status": request.form.get("status", "").strip(),
@@ -947,6 +947,7 @@ def batch_item(batch_id, index):
             "relevant_cities": request.form.get("relevant_cities", "").strip(),
             "data_source": request.form.get("data_source", "").strip(),
             "data_link": request.form.get("data_link", "").strip(),
+            "published_link": request.form.get("published_link", "").strip(),
             "last_updated": request.form.get("last_updated", "").strip(),
         }
         save_batch(state)

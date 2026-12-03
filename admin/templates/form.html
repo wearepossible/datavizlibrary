@@ -21,14 +21,14 @@
 <form method="post" enctype="multipart/form-data" class="record-form">
   <!-- Headline is the only required field — it drives the slug/filename -->
   <div class="form-group">
-    <label for="headline">Headline *</label>
+    <label for="headline">Headline</label>
     <input type="text" id="headline" name="headline" value="{{ record.headline if record else '' }}" required>
   </div>
 
   <div class="form-row">
     <!-- Campaign: multi-select checkboxes populated from existing records -->
     <div class="form-group">
-      <label>Campaign <span class="hint">select one or more, or type a new name and press Enter</span></label>
+      <label>Campaign</label>
       <div class="multiselect" id="campaign-select">
         {% set current_campaigns = record.campaign.split(', ') if record and record.campaign else [] %}
         {% for c in campaigns %}

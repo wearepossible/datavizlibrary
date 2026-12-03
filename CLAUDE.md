@@ -45,7 +45,9 @@ All four phases of the migration are complete:
 ### Phase 3b: Build admin tool — DONE
 - Local Flask app at `http://localhost:5001`
 - Add/edit/delete records with image upload to R2
-- Autocomplete for tags and cities from existing records
+- Autocomplete for tags and cities from existing records; Up/Down move through
+  suggestions, Enter takes the highlighted one (and only then — with nothing
+  highlighted Enter still submits), Escape closes them
 - Multi-select campaign checkboxes with a combined filter/add box — the list is
   built from campaigns already in use, so typing a new name and pressing Enter
   (or clicking Add) is the only way to introduce one. Enter is intercepted
@@ -102,8 +104,10 @@ All four phases of the migration are complete:
 - Per item: image preview, headline pre-filled from the filename, all other
   fields optional, and a Skip button
 - Campaign and status carry over to the next item; tags/cities/data source/data
-  link/date get "prev" buttons instead (deliberate — those vary per chart);
-  hovering one shows the value it would copy
+  link/published link/date get "prev" buttons instead (deliberate — those vary
+  per chart); hovering one shows the value it would copy. "prev all" (right of
+  the headline label) copies every field but the headline in one click. "prev"
+  on tags/cities leaves a trailing ", " so the autocomplete doesn't open
 - Going back to an item already saved shows its record's values, and saving
   it again updates that record in place (no new upload, same id); Skip leaves
   it saved. It used to show a near-blank form whose Save added a second,
