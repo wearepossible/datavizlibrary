@@ -1,5 +1,600 @@
 [
   {
+    "id": "aviation-heathrow-third-runway-viable-flights-from-the-uk",
+    "headline": "Viable flights from the UK",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "Bar Chart"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-viable-flights-from-the-uk.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-viable-flights-from-the-uk.svg"
+    ],
+    "published_link": "https://docs.google.com/document/d/1N69g5ZL-zTttpPsNwRX9wRUUQeMXiSkIQWSMlYkCkpU/",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "All flights from the UK 263.5 million Short-haul flights 198.6 million Flights viable by international rail 47.4 million Current international rail journeys 11.8 million",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-viable-flights-from-the-uk.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-viable-flights-from-the-uk.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-trains-per-hour",
+    "headline": "Trains Per Hour",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "Bar Chart"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-trains-per-hour.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-trains-per-hour.svg"
+    ],
+    "published_link": "https://docs.google.com/document/d/1N69g5ZL-zTttpPsNwRX9wRUUQeMXiSkIQWSMlYkCkpU/",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "Trains per hour 2026 current 3.6 2035 planned 5.6 2035 expanded 9 2050 maximum 18",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-trains-per-hour.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-trains-per-hour.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-sensitivity-of-viable-journeys-threshold",
+    "headline": "Sensitivity of viable journeys threshold",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "Line Chart"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-sensitivity-of-viable-journeys-threshold.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-sensitivity-of-viable-journeys-threshold.svg"
+    ],
+    "published_link": "https://docs.google.com/document/d/1N69g5ZL-zTttpPsNwRX9wRUUQeMXiSkIQWSMlYkCkpU/",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "Total journeys viable by rail (millions) Journey time (hours) 125 100 75 50 25 0 3 6 9 12 15 18 21 24 Journeys viable in 2026 Journeys viable if all high-speed rail",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-sensitivity-of-viable-journeys-threshold.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-sensitivity-of-viable-journeys-threshold.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-seats-per-eurostar-train-2",
+    "headline": "Seats Per Eurostar Train",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "BAN"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-seats-per-eurostar-train-2.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-seats-per-eurostar-train-2.svg"
+    ],
+    "published_link": "https://docs.google.com/document/d/1N69g5ZL-zTttpPsNwRX9wRUUQeMXiSkIQWSMlYkCkpU/",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "Seats per train 2026 current 902 2035 planned 1080 2035 expanded 1080 2050 maximum 1480",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-seats-per-eurostar-train-2.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-seats-per-eurostar-train-2.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-seats-per-eurostar-train",
+    "headline": "Seats Per Eurostar Train",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "Isotype"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-seats-per-eurostar-train.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-seats-per-eurostar-train.svg"
+    ],
+    "published_link": "https://docs.google.com/document/d/1N69g5ZL-zTttpPsNwRX9wRUUQeMXiSkIQWSMlYkCkpU/",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "Seats per train = 10 seats 2026 current 902 2035 planned 1080 2035 expanded 1080 2050 maximum 1480",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-seats-per-eurostar-train.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-seats-per-eurostar-train.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-st-pancras-scenarios",
+    "headline": "St Pancras Scenarios",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "Cards"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-st-pancras-scenarios.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-st-pancras-scenarios.svg"
+    ],
+    "published_link": "https://docs.google.com/document/d/1N69g5ZL-zTttpPsNwRX9wRUUQeMXiSkIQWSMlYkCkpU/",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "Four primary scenarios 2026 current Current 2026 timetable. 2035 planned Proposed 2031 service, including Trenitalia, Virgin and Gemini services. 2035 expanded Max potential service within Phase 1/2 STP works, with expanded number of tunnel paths 2050 maximum Full buildout of EU/ GB high speed networks, with consideration of tunnel max throughput",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-st-pancras-scenarios.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-st-pancras-scenarios.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-st-pancras-operating-hours-2",
+    "headline": "St Pancras Operating Hours",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "BAN"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-st-pancras-operating-hours-2.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-st-pancras-operating-hours-2.svg"
+    ],
+    "published_link": "https://docs.google.com/document/d/1N69g5ZL-zTttpPsNwRX9wRUUQeMXiSkIQWSMlYkCkpU/",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "Operating hours 2026 current 06:00 to 22:30 2035 planned 05:30 to 23:30 2035 expanded 05:30 to 23:30 2050 maximum 05:30 to 23:30",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-st-pancras-operating-hours-2.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-st-pancras-operating-hours-2.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-st-pancras-operating-hours",
+    "headline": "St Pancras Operating Hours",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "Pie Chart"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-st-pancras-operating-hours.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-st-pancras-operating-hours.svg"
+    ],
+    "published_link": "https://docs.google.com/document/d/1N69g5ZL-zTttpPsNwRX9wRUUQeMXiSkIQWSMlYkCkpU/",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "Operating hours 2026 current 16.5 hours 06:00 to 22:30 2035 planned 18 hours 05:30 to 23:30 2035 expanded 18 hours 05:30 to 23:30 2050 maximum 18 hours 05:30 to 23:30",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-st-pancras-operating-hours.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-st-pancras-operating-hours.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-map-of-top-20-destinations-reachable-by-train",
+    "headline": "Map of top 20 destinations reachable by train",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "Map"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-map-of-top-20-destinations-reachable-by-train.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-map-of-top-20-destinations-reachable-by-train.svg"
+    ],
+    "published_link": "https://docs.google.com/document/d/1N69g5ZL-zTttpPsNwRX9wRUUQeMXiSkIQWSMlYkCkpU/",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "Flights per year Viable by train",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-map-of-top-20-destinations-reachable-by-train.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-map-of-top-20-destinations-reachable-by-train.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-tourism-deficit",
+    "headline": "Tourism Deficit",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "Bar Chart"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-tourism-deficit.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-tourism-deficit.svg"
+    ],
+    "published_link": "https://docs.google.com/document/d/1N69g5ZL-zTttpPsNwRX9wRUUQeMXiSkIQWSMlYkCkpU/",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "Visits Overseas residents visiting UK 40.8 million Tourism deficit: 59.1 million UK residents visiting destinations abroad 99.9 million Spending Overseas residents spending in UK 29.8 billion UK residents spending abroad 86.2 billion Tourism deficit: 56.4 billion",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-tourism-deficit.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-tourism-deficit.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-cost-of-third-runway",
+    "headline": "Cost of Third Runway",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "Sized Circles"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-cost-of-third-runway.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-cost-of-third-runway.svg"
+    ],
+    "published_link": "https://docs.google.com/document/d/1N69g5ZL-zTttpPsNwRX9wRUUQeMXiSkIQWSMlYkCkpU/",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "58 billion Cost of third runway 49bn Surface transport access 9bn Cost of Heathrow third runway 0.5 billion Cost of boosting international rail Expanded UK depot facilities 100m Paris depot for Trenitalia 80m HS1 infrastructure upgrades 250m Upgrading Stratford 20m Reopening Ashford 4m St Pancras works 60m",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-cost-of-third-runway.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-cost-of-third-runway.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-capacity-v2",
+    "headline": "Capacity and demand for International Rail Scenarios",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "Sized Circles"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-capacity-v2.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-capacity-v2.svg"
+    ],
+    "published_link": "https://docs.google.com/document/d/1N69g5ZL-zTttpPsNwRX9wRUUQeMXiSkIQWSMlYkCkpU/",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "Capacity Potential maximum annual capacity Projected rail demand 2026 current 19.7m 59.2m 2035 planned 39.7m 79.9m 2035 expanded 63.7m 79.9m 2050 maximum 174.5m 157.3m 33% 50% 80% 111% Emissions savings vs proposed service: 3.2 MtCO2e 10.3 MtCO2e",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-capacity-v2.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-capacity-v2.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-air-vs-rail",
+    "headline": "Air Vs Rail",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "Bar Chart"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-air-vs-rail.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-air-vs-rail.svg"
+    ],
+    "published_link": "https://docs.google.com/document/d/1N69g5ZL-zTttpPsNwRX9wRUUQeMXiSkIQWSMlYkCkpU/",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "119m journeys by air in 2050 10.8 MtCO2e per year 119m journeys by rail in 2050 0.6 MtCO2e per year",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-air-vs-rail.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-air-vs-rail.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-04-emissions",
+    "headline": "04 Emissions",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail",
+      "BAN"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-04-emissions.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-04-emissions.svg"
+    ],
+    "published_link": "",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "By 2035, more people could be choosing trains over planes, and by 2050 it could be . 40 million 77 million T . his would by three million tonnes in 2035, and 10 million tonnes in 2050 reduce aviation emissions 4.4 million tonnes That s compared to an emissions increase of from Heathrow s third runway.",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-04-emissions.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-04-emissions.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-03-cost-of-train-option",
+    "headline": "03 Cost Of Train Option",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Sized Circles",
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-03-cost-of-train-option.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-03-cost-of-train-option.svg"
+    ],
+    "published_link": "",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "Expanded UK depot facilities 100m Paris depot for Trenitalia 80m HS1 infrastructure upgrades 250m Upgrading Stratford 20m Reopening Ashford 4m St Pancras works 60m But that s not all... at London St Pancras, and , costs a tiny fraction of Heathrow s 50 billion price tag. Upgrading the facilities opening more international train stations",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-03-cost-of-train-option.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-03-cost-of-train-option.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "aviation-heathrow-third-runway-02-flights-vs-rail",
+    "headline": "02 Flights Vs Rail",
+    "status": "Done",
+    "campaign": "Aviation, Heathrow Third Runway",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Sized Circles",
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail"
+    ],
+    "png_files": [
+      "aviation-heathrow-third-runway-02-flights-vs-rail.png"
+    ],
+    "svg_files": [
+      "aviation-heathrow-third-runway-02-flights-vs-rail.svg"
+    ],
+    "published_link": "",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "50 million flights Almost from the UK each year could be taken by rail. 12 million international rail journeys But only run each year. We need the government to back clean international rail.",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-02-flights-vs-rail.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/aviation-heathrow-third-runway-02-flights-vs-rail.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "heathrow-third-runway-aviation-01-cost-overview",
+    "headline": "01 Cost Overview",
+    "status": "Done",
+    "campaign": "Heathrow Third Runway, Aviation",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Sized Circles",
+      "Heathrow",
+      "Rail",
+      "Trains",
+      "International Rail"
+    ],
+    "png_files": [
+      "heathrow-third-runway-aviation-01-cost-overview.png"
+    ],
+    "svg_files": [
+      "heathrow-third-runway-aviation-01-cost-overview.svg"
+    ],
+    "published_link": "",
+    "data_source": "Gareth's model",
+    "data_link": "https://docs.google.com/spreadsheets/d/1h4opwvbcdtEfsT-OfT_Is4yBXLxJZDq3/edit?gid=1089798116#gid=1089798116",
+    "last_updated": "2026-12-03",
+    "image_text": "Cost of third runway 49bn 9bn Surface transport access 58 billion The cost of expanding Heathrow: The cost of boosting international rail through the Channel Tunnel? 0.5 billion Swipe for the whole story",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/heathrow-third-runway-aviation-01-cost-overview.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/heathrow-third-runway-aviation-01-cost-overview.svg"
+    ],
+    "text_extracted": true
+  },
+  {
     "id": "heating-theres-strong-demand-from-uk-residents-for-more-information-about-whether-they-can-get-these-measures-in-their-homes",
     "headline": "There's strong demand from UK residents for more information about whether they can get these measures in their homes",
     "status": "Done",
