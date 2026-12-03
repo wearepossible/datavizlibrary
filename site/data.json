@@ -1,5 +1,688 @@
 [
   {
+    "id": "1000-parklets-kerbside-greening-parklets-top10-cta",
+    "headline": "Parklets Top10 CTA",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Parklets",
+      "Photo"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-cta.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-cta.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "Know the perfect place for a parklet? Visit the parklet plotter at interactive.wearepossible.org /parklet-plotter",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-cta.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-cta.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-parklets-top10-islington",
+    "headline": "Parklets Top10 Islington",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Parklets",
+      "Map"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-islington.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-islington.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "10 Islington London Borough of 20 parklets",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-islington.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-islington.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-parklets-top10-tower-hamlets",
+    "headline": "Parklets Top10 Tower Hamlets",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Parklets",
+      "Map"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-tower-hamlets.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-tower-hamlets.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "9 Tower Hamlets London Borough of 22 parklets",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-tower-hamlets.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-tower-hamlets.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-parklets-top10-haringey",
+    "headline": "Parklets Top10 Haringey",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Parklets",
+      "Map"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-haringey.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-haringey.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "8 Haringey London Borough of 22 parklets",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-haringey.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-haringey.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-parklets-top10-waltham-forest",
+    "headline": "Parklets Top10 Waltham Forest",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Parklets",
+      "Map"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-waltham-forest.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-waltham-forest.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "7 Waltham Forest London Borough of 25 parklets",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-waltham-forest.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-waltham-forest.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-parklets-top10-lewisham",
+    "headline": "Parklets Top10 Lewisham",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Parklets",
+      "Map"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-lewisham.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-lewisham.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "6 Lewisham London Borough of 29 parklets",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-lewisham.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-lewisham.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-parklets-top10-hackney",
+    "headline": "Parklets Top10 Hackney",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Parklets",
+      "Map"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-hackney.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-hackney.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "5 Hackney London Borough of 32 parklets",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-hackney.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-hackney.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-parklets-top10-bristol",
+    "headline": "Parklets Top10 Bristol",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [
+      "Bristol"
+    ],
+    "tags": [
+      "Parklets",
+      "Map"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-bristol.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-bristol.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "4 Bristol 37 parklets",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-bristol.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-bristol.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-parklets-top10-southwark",
+    "headline": "Parklets Top10 Southwark",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Parklets",
+      "Map"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-southwark.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-southwark.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "3 Southwark London Borough of 59 parklets",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-southwark.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-southwark.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-parklets-top10-edinburgh",
+    "headline": "Parklets Top10 Edinburgh",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [
+      "Edinburgh"
+    ],
+    "tags": [
+      "Parklets",
+      "Map"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-edinburgh.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-edinburgh.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "2 Edinburgh 65 parklets",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-edinburgh.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-edinburgh.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-parklets-top10-lambeth",
+    "headline": "Parklets Top10 Lambeth",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [
+      "London"
+    ],
+    "tags": [
+      "Parklets",
+      "Map"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-lambeth.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-parklets-top10-lambeth.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "1 Lambeth London Borough of 285 parklets",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-lambeth.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklets-top10-lambeth.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-1000-parklets-milestone",
+    "headline": "1000 Parklets Milestone",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [],
+    "tags": [
+      "Parklets",
+      "Photo"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-1000-parklets-milestone.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-1000-parklets-milestone.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "More than 1,000 parklets have now been plotted in the UK, Europe and across the world. Let s take a look at the places where people have shown the most enthusiasm for parklets.",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-1000-parklets-milestone.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-1000-parklets-milestone.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-parklet-plotter",
+    "headline": "Parklet Plotter",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [],
+    "tags": [
+      "Parklets",
+      "Map",
+      "Screenshot"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-parklet-plotter.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-parklet-plotter.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "In 2022, we launched the . Parklet Plotter This interactive tool lets you find an ideal spot to convert a car parking space into something for a community to enjoy.",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklet-plotter.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklet-plotter.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-whats-a-parklet",
+    "headline": "What's A Parklet?",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [],
+    "tags": [
+      "Parklets",
+      "Diagram"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-whats-a-parklet.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-whats-a-parklet.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "Seating for people to rest and chat A hub for the neighbourhood More onstreet bike parking Accessible green space Community gardening What s a parklet? A parking space transformed into a space for opportunities like: wearepossible.org/parklets And so much more:",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-whats-a-parklet.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-whats-a-parklet.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-weve-plotted-1000-parklets",
+    "headline": "We've Plotted 1000 Parklets",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [],
+    "tags": [
+      "Parklets",
+      "Map"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-weve-plotted-1000-parklets.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-weve-plotted-1000-parklets.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "1000 PARKLETS WE VE PLOTTED Swipe for more info",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-weve-plotted-1000-parklets.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-weve-plotted-1000-parklets.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-parklet-plottter-cta",
+    "headline": "Parklet Plottter CTA",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [],
+    "tags": [
+      "Parklets"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-parklet-plottter-cta.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-parklet-plottter-cta.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "Parklet Plotter Visit our to tell us where you want to see a parking space turned into something for people to enjoy. interactive.wearepossible.org /parklet-plotter",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklet-plottter-cta.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-parklet-plottter-cta.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-a-park-the-size-of-trafalgar-park",
+    "headline": "A Park the Size of Trafalgar Park",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [],
+    "tags": [
+      "Parklets",
+      "Visual examples",
+      "Photo"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-a-park-the-size-of-trafalgar-park.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-a-park-the-size-of-trafalgar-park.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "A park the size of Trafalgar Square? Photo by DAVID ILIFF // CC BY-SA 3.0",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-a-park-the-size-of-trafalgar-park.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-a-park-the-size-of-trafalgar-park.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-affordable-housing",
+    "headline": "Affordable Housing",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [],
+    "tags": [
+      "Parklets",
+      "Visual examples"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-affordable-housing.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-affordable-housing.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "A small affordable housing estate?",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-affordable-housing.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-affordable-housing.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-02-allotments",
+    "headline": "Eighty Allotments",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [],
+    "tags": [
+      "Parklets",
+      "Visual examples",
+      "Photo"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-02-allotments.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-02-allotments.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "Eighty new allotment plots?",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-02-allotments.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-02-allotments.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-fifteen-football-pitches",
+    "headline": "Fifteen Football Pitches",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [],
+    "tags": [
+      "Parklets",
+      "Visual examples"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-fifteen-football-pitches.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-fifteen-football-pitches.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "Fifteen five-a-side football pitches?",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-fifteen-football-pitches.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-fifteen-football-pitches.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-1000-reclaimed-parking-spaces",
+    "headline": "1000 Reclaimed Parking Spaces",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [],
+    "tags": [
+      "Parklets",
+      "Sized Circles"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-1000-reclaimed-parking-spaces.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-1000-reclaimed-parking-spaces.svg"
+    ],
+    "published_link": "",
+    "data_source": "Plotted Parklets",
+    "data_link": "https://docs.google.com/spreadsheets/d/1jz_kMegTvzMfyWuUSboC9IAxqzY6VznEQo0jXvBklOc/edit?gid=0#gid=0",
+    "last_updated": "2026-12-03",
+    "image_text": "What would you do with 1,000 reclaimed parking spaces? Swipe for some ideas 12,000 m",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-1000-reclaimed-parking-spaces.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-1000-reclaimed-parking-spaces.svg"
+    ],
+    "text_extracted": true
+  },
+  {
+    "id": "1000-parklets-kerbside-greening-dyop-cover",
+    "headline": "DYOP Cover",
+    "status": "Done",
+    "campaign": "1000 Parklets, Kerbside Greening",
+    "relevant_cities": [],
+    "tags": [
+      "Parklets"
+    ],
+    "png_files": [
+      "1000-parklets-kerbside-greening-dyop-cover.png"
+    ],
+    "svg_files": [
+      "1000-parklets-kerbside-greening-dyop-cover.svg"
+    ],
+    "published_link": "",
+    "data_source": "",
+    "data_link": "",
+    "last_updated": "2026-12-03",
+    "image_text": "Design your own parklet a parking space turned into something to enjoy",
+    "has_images": true,
+    "png_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-dyop-cover.png"
+    ],
+    "svg_urls": [
+      "https://pub-083eded00aa04ff4b10dea5e1868aa1a.r2.dev/1000-parklets-kerbside-greening-dyop-cover.svg"
+    ],
+    "text_extracted": true
+  },
+  {
     "id": "aviation-heathrow-third-runway-viable-flights-from-the-uk",
     "headline": "Viable flights from the UK",
     "status": "Done",
