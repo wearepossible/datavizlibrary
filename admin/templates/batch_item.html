@@ -2,10 +2,14 @@
    questions about them on the right.
 
    Every field except Headline is optional, and Skip moves on without saving
-   anything.  Fields that tend to repeat across a batch (campaign, status,
-   data source, date) are carried over from the previously saved item; tags,
-   cities and the data link get a "prev" button instead, since those
-   are usually per-chart. #}
+   anything.  Campaign and status, which rarely change within a batch, are
+   carried over from the previously saved item; the per-chart fields get a
+   "prev" button instead.  An item that's already saved shows its record,
+   and saving it again edits that record (`values` comes from
+   batch_form_values() in admin.py).
+
+   Anything typed and not yet saved is kept in localStorage, so moving to
+   another item and back doesn't lose it. #}
 
 {% extends "base.html" %}
 {% block title %}Batch {{ index + 1 }}/{{ total }}{% endblock %}
@@ -26,10 +30,13 @@
 
 {% if item.status != 'pending' %}
 <div class="wizard-note">
-  {% if item.status == 'saved' %}
+  {% if record %}
     Already saved as
-    <a href="{{ url_for('edit', record_id=item.record_id) }}">{{ item.headline }}</a>.
-    Filling this in again will create a second record.
+    <a href="{{ url_for('edit', record_id=record.id) }}">{{ record.headline }}</a>.
+    Changes you make here update that record.
+  {% elif item.status == 'saved' %}
+    This was saved as “{{ item.headline }}”, but that record has since been
+    deleted. Saving it again adds it back.
   {% else %}
     You skipped this one. Fill it in below if you've changed your mind.
   {% endif %}
@@ -41,6 +48,11 @@
   — skip it unless you meant to add it twice.
 </div>
 {% endif %}
+
+<div class="wizard-note" id="draft-note" hidden>
+  Restored what you'd typed here before you moved on.
+  <button type="button" class="btn-inline" id="draft-discard">Discard it</button>
+</div>
 
 <div class="wizard">
   <!-- ── Left: the dropped files ── -->
@@ -72,21 +84,21 @@
   <!-- ── Right: the questions ── -->
   <form method="post" class="record-form wizard-form" id="item-form">
     <div class="form-group">
-      <label for="headline">Headline * <span class="hint">from the filename — edit it</span></label>
-      <input type="text" id="headline" name="headline" value="{{ suggested_headline }}" required autofocus>
+      <label for="headline">Headline *{% if not record %} <span class="hint">from the filename — edit it</span>{% endif %}</label>
+      <input type="text" id="headline" name="headline" value="{{ values.headline }}" required autofocus>
     </div>
 
     <div class="form-row">
       <div class="form-group">
         <label>Campaign
-          {% if prev.campaign %}<span class="hint">(carried over)</span>{% endif %}
+          {% if not record and prev.campaign %}<span class="hint">(carried over)</span>{% endif %}
           <span class="hint">— type a new name and press Enter to add one</span>
         </label>
         <div class="multiselect" id="campaign-select">
           {% for c in campaigns %}
           <label class="checkbox-label">
             <input type="checkbox" name="campaign" value="{{ c }}"
-                   {{ 'checked' if c in prev.get('campaign', []) else '' }}>
+                   {{ 'checked' if c in values.campaign else '' }}>
             {{ c }}
           </label>
           {% endfor %}
@@ -96,7 +108,7 @@
       <div>
         <div class="form-group">
           <label for="status">Status</label>
-          <input type="text" id="status" name="status" list="status-list" value="{{ prev.get('status', '') }}">
+          <input type="text" id="status" name="status" list="status-list" value="{{ values.status }}">
           <datalist id="status-list">
             {% for s in statuses %}<option value="{{ s }}">{% endfor %}
           </datalist>
@@ -109,7 +121,7 @@
             <button type="button" class="btn-inline" data-copy-to="last_updated" data-copy-value="{{ prev.last_updated }}" title="Copy from the previous item: {{ prev.last_updated }}">prev</button>
             {% endif %}
           </label>
-          <input type="date" id="last_updated" name="last_updated">
+          <input type="date" id="last_updated" name="last_updated" value="{{ values.last_updated }}">
         </div>
 
         <div class="form-group">
@@ -118,7 +130,7 @@
             <button type="button" class="btn-inline" data-copy-to="data_source" data-copy-value="{{ prev.data_source }}" title="Copy from the previous item: {{ prev.data_source }}">prev</button>
             {% endif %}
           </label>
-          <input type="text" id="data_source" name="data_source">
+          <input type="text" id="data_source" name="data_source" value="{{ values.data_source }}">
         </div>
 
         <div class="form-group">
@@ -127,7 +139,7 @@
             <button type="button" class="btn-inline" data-copy-to="data_link" data-copy-value="{{ prev.data_link }}" title="Copy from the previous item: {{ prev.data_link }}">prev</button>
             {% endif %}
           </label>
-          <input type="url" id="data_link" name="data_link">
+          <input type="url" id="data_link" name="data_link" value="{{ values.data_link }}">
         </div>
       </div>
     </div>
@@ -138,7 +150,7 @@
         <button type="button" class="btn-inline" data-copy-to="tags" data-copy-value="{{ prev.tags }}" title="Copy from the previous item: {{ prev.tags }}">prev</button>
         {% endif %}
       </label>
-      <input type="text" id="tags" name="tags">
+      <input type="text" id="tags" name="tags" value="{{ values.tags }}">
       <div class="autocomplete-suggestions" id="tag-suggestions"></div>
     </div>
 
@@ -148,18 +160,18 @@
         <button type="button" class="btn-inline" data-copy-to="relevant_cities" data-copy-value="{{ prev.relevant_cities }}" title="Copy from the previous item: {{ prev.relevant_cities }}">prev</button>
         {% endif %}
       </label>
-      <input type="text" id="relevant_cities" name="relevant_cities">
+      <input type="text" id="relevant_cities" name="relevant_cities" value="{{ values.relevant_cities }}">
       <div class="autocomplete-suggestions" id="city-suggestions"></div>
     </div>
 
     <div class="form-group">
       <label for="published_link">Published Link</label>
-      <input type="url" id="published_link" name="published_link">
+      <input type="url" id="published_link" name="published_link" value="{{ values.published_link }}">
     </div>
 
     <div class="form-actions wizard-actions">
       <button type="submit" name="action" value="save" class="btn-primary">
-        Save &amp; next <span class="key-hint">⌘↵</span>
+        {{ 'Update' if record else 'Save' }} &amp; next <span class="key-hint">⌘↵</span>
       </button>
       <button type="submit" name="action" value="skip" class="btn-secondary" formnovalidate>Skip</button>
       <a href="{{ url_for('batch') }}" class="btn-link">Pause</a>
@@ -176,13 +188,65 @@
 document.addEventListener('DOMContentLoaded', function () {
   setupAutocomplete('tags', 'tag-suggestions', {{ all_tags|tojson }});
   setupAutocomplete('relevant_cities', 'city-suggestions', {{ all_cities|tojson }});
-  setupCampaignSelect('campaign-select');
+  const campaigns = setupCampaignSelect('campaign-select');
 
   // "prev" buttons for the per-chart fields
   document.querySelectorAll('[data-copy-to]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.getElementById(btn.dataset.copyTo).value = btn.dataset.copyValue;
+      const input = document.getElementById(btn.dataset.copyTo);
+      input.value = btn.dataset.copyValue;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
     });
+  });
+
+  // ── Drafts ──
+  // What's typed here is kept in localStorage until the item is saved or
+  // skipped, so "← Previous" and back again (or a closed tab) doesn't lose
+  // it.  Only once something has actually been edited: otherwise an item
+  // merely looked at would freeze the carried-over campaign and status as
+  // they were at that moment.
+  const form = document.getElementById('item-form');
+  const draftKey = 'dvl_batch_draft:{{ state.id }}:{{ index }}';
+  const fields = ['headline', 'status', 'last_updated', 'data_source',
+                  'data_link', 'tags', 'relevant_cities', 'published_link'];
+  let edited = false;
+  let submitting = false;
+
+  function saveDraft() {
+    if (!edited || submitting) return;
+    const draft = {
+      campaign: Array.from(form.querySelectorAll('input[name="campaign"]:checked'))
+        .map(cb => cb.value),
+    };
+    fields.forEach(name => { draft[name] = form.elements[name].value; });
+    localStorage.setItem(draftKey, JSON.stringify(draft));
+  }
+
+  const stored = localStorage.getItem(draftKey);
+  if (stored) {
+    const draft = JSON.parse(stored);
+    fields.forEach(name => {
+      if (name in draft) form.elements[name].value = draft[name];
+    });
+    campaigns.setTicked(draft.campaign || []);
+    document.getElementById('draft-note').hidden = false;
+  }
+
+  document.getElementById('draft-discard').addEventListener('click', function () {
+    localStorage.removeItem(draftKey);
+    submitting = true;   // don't let the reload save it straight back
+    location.reload();
+  });
+
+  form.addEventListener('input', function () { edited = true; saveDraft(); });
+  form.addEventListener('change', function () { edited = true; saveDraft(); });
+  // Catches values set without an input event, e.g. an autocomplete pick
+  window.addEventListener('pagehide', saveDraft);
+
+  // Saved or skipped: the draft has done its job
+  form.addEventListener('submit', function () {
+    submitting = true;
+    localStorage.removeItem(draftKey);
   });
 
   // Cmd/Ctrl+Enter saves and moves on

@@ -104,6 +104,15 @@ All four phases of the migration are complete:
 - Campaign and status carry over to the next item; tags/cities/data source/data
   link/date get "prev" buttons instead (deliberate — those vary per chart);
   hovering one shows the value it would copy
+- Going back to an item already saved shows its record's values, and saving
+  it again updates that record in place (no new upload, same id); Skip leaves
+  it saved. It used to show a near-blank form whose Save added a second,
+  blank record and replaced the "prev" values with its empty fields
+- Unsaved typing is kept in localStorage (`dvl_batch_draft:<batch>:<index>`)
+  once a field is actually edited, restored with a "Discard it" note, and
+  cleared on save/skip — so moving between items doesn't lose a half-filled
+  form. Not saved for items merely viewed, or it would freeze the
+  carried-over campaign/status as they were then
 - Likely duplicates are flagged (filename match, or filename slug matching a
   record id) but never auto-skipped
 - **No text extraction in the batch flow** — it was tried (a "Text found in the

@@ -346,6 +346,22 @@ def record_from_form(form, slug, campaign, png_files, png_urls, svg_files, svg_u
     }
 
 
+def update_record_from_form(record, form):
+    """Overwrite a record's text fields from a submitted form, in place.
+
+    The id is left alone, so the record keeps its slug and image filenames
+    even if the headline or campaign changes."""
+    record["headline"] = form.get("headline", "").strip()
+    record["status"] = form.get("status", "").strip()
+    record["campaign"] = form_campaign(form)
+    record["relevant_cities"] = parse_comma_list(form.get("relevant_cities", ""))
+    record["tags"] = parse_comma_list(form.get("tags", ""))
+    record["published_link"] = form.get("published_link", "").strip()
+    record["data_source"] = form.get("data_source", "").strip()
+    record["data_link"] = form.get("data_link", "").strip()
+    record["last_updated"] = form.get("last_updated", "").strip()
+
+
 # ── Batch upload helpers ────────────────────────────────────────────────
 # A "batch" is a folder of dropped files under data/batches/<batch_id>/ plus
 # a batch.json describing how they were grouped into records and how far the
@@ -509,6 +525,46 @@ def batch_item_paths(state, item):
     )
 
 
+def saved_record(records, item):
+    """The record a batch item was saved as, if it's still in data.json."""
+    if item.get("status") != "saved":
+        return None
+    return next((r for r in records if r["id"] == item.get("record_id")), None)
+
+
+def batch_form_values(item, record, prev):
+    """What the batch form starts out showing for an item.
+
+    An item already saved shows its record, so going back to it shows what
+    was entered (and saving it again edits that record).  A new item gets
+    its headline from the filename and the campaign and status carried over
+    from the last item saved."""
+    if record:
+        cities = record.get("relevant_cities", [])
+        return {
+            "headline": record.get("headline", ""),
+            "campaign": [c for c in record.get("campaign", "").split(", ") if c],
+            "status": record.get("status", ""),
+            "tags": ", ".join(record.get("tags", [])),
+            "relevant_cities": cities if isinstance(cities, str) else ", ".join(cities),
+            "data_source": record.get("data_source", ""),
+            "data_link": record.get("data_link", ""),
+            "published_link": record.get("published_link", ""),
+            "last_updated": record.get("last_updated", ""),
+        }
+    return {
+        "headline": humanize_filename(item["stem"]),
+        "campaign": prev.get("campaign", []),
+        "status": prev.get("status", ""),
+        "tags": "",
+        "relevant_cities": "",
+        "data_source": "",
+        "data_link": "",
+        "published_link": "",
+        "last_updated": "",
+    }
+
+
 def find_possible_duplicate(records, item):
     """Find an existing record that looks like this item has already been added.
 
@@ -638,16 +694,7 @@ def edit(record_id):
         return render_template("form.html", record=record, campaigns=_get_campaigns(),
                                statuses=_get_statuses(), all_tags=_get_tags(), all_cities=_get_cities())
 
-    # ── Update text metadata ──
-    record["headline"] = request.form.get("headline", "").strip()
-    record["status"] = request.form.get("status", "").strip()
-    record["campaign"] = form_campaign(request.form)
-    record["relevant_cities"] = parse_comma_list(request.form.get("relevant_cities", ""))
-    record["tags"] = parse_comma_list(request.form.get("tags", ""))
-    record["published_link"] = request.form.get("published_link", "").strip()
-    record["data_source"] = request.form.get("data_source", "").strip()
-    record["data_link"] = request.form.get("data_link", "").strip()
-    record["last_updated"] = request.form.get("last_updated", "").strip()
+    update_record_from_form(record, request.form)
 
     # ── Replace images if new files were uploaded ──
     png_tmp_path, svg_tmp_path = None, None
@@ -851,8 +898,11 @@ def batch_item(batch_id, index):
 
     if request.method == "POST":
         if request.form.get("action") == "skip":
-            item["status"] = "skipped"
-            save_batch(state)
+            # Skipping past an item that's already saved leaves it saved: its
+            # record exists whatever this form says.
+            if item["status"] != "saved":
+                item["status"] = "skipped"
+                save_batch(state)
             return redirect(next_url)
 
         headline = request.form.get("headline", "").strip()
@@ -861,32 +911,35 @@ def batch_item(batch_id, index):
             return redirect(url_for("batch_item", batch_id=batch_id, index=index))
 
         records = load_data()
-        campaign = form_campaign(request.form)
-        slug = unique_slug(make_slug(campaign, headline), {r["id"] for r in records})
+        record = saved_record(records, item)
+        if record:
+            # Saving an item a second time edits the record it was saved as,
+            # rather than adding the chart again as a new record.
+            update_record_from_form(record, request.form)
+        else:
+            campaign = form_campaign(request.form)
+            slug = unique_slug(make_slug(campaign, headline), {r["id"] for r in records})
 
-        png_paths, svg_paths = batch_item_paths(state, item)
-        png_files, png_urls, svg_files, svg_urls = upload_images_for_slug(
-            slug, png_paths, svg_paths
-        )
+            png_paths, svg_paths = batch_item_paths(state, item)
+            png_files, png_urls, svg_files, svg_urls = upload_images_for_slug(
+                slug, png_paths, svg_paths
+            )
 
-        # Batch records are saved with no `image_text`: reading the words out
-        # of a chart costs seconds per image (OCR), which is the whole time
-        # budget of working through a batch.  The trade-off is that these
-        # records aren't findable by the text inside the chart — everything
-        # else about them is searchable, and records added one at a time on
-        # the add form still get their text extracted.
-        records.insert(0, record_from_form(
-            request.form, slug, campaign,
-            png_files, png_urls, svg_files, svg_urls, "",
-        ))
+            # Batch records are saved with no `image_text`: reading the words
+            # out of a chart costs seconds per image (OCR), which is the whole
+            # time budget of working through a batch.  Deploy fills it in.
+            records.insert(0, record_from_form(
+                request.form, slug, campaign,
+                png_files, png_urls, svg_files, svg_urls, "",
+            ))
+            item["record_id"] = slug
         save_data(records)
 
         item["status"] = "saved"
-        item["record_id"] = slug
         item["headline"] = headline
         # Campaign and status are pre-filled on the next item (they rarely
         # change within a batch); the rest are remembered only so the next
-        # item can offer a "copy previous" button.
+        # item can offer a "prev" button.
         state["prev"] = {
             "campaign": request.form.getlist("campaign"),
             "status": request.form.get("status", "").strip(),
@@ -900,6 +953,8 @@ def batch_item(batch_id, index):
         return redirect(next_url)
 
     records = load_data()
+    record = saved_record(records, item)
+    prev = state.get("prev", {})
     return render_template(
         "batch_item.html",
         state=state,
@@ -910,9 +965,10 @@ def batch_item(batch_id, index):
         saved_count=sum(1 for i in state["items"] if i["status"] == "saved"),
         next_url=next_url,
         prev_url=url_for("batch_item", batch_id=batch_id, index=index - 1) if index else None,
-        suggested_headline=humanize_filename(item["stem"]),
+        record=record,
+        values=batch_form_values(item, record, prev),
         duplicate=find_possible_duplicate(records, item),
-        prev=state.get("prev", {}),
+        prev=prev,
         campaigns=_get_campaigns(),
         statuses=_get_statuses(),
         all_tags=_get_tags(),

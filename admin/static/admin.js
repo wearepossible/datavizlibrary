@@ -17,8 +17,10 @@ document.addEventListener('click', function (e) {
   if (!button) return;
   const now = new Date();
   const pad = n => String(n).padStart(2, '0');
-  document.getElementById(button.dataset.today).value =
-    now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  const input = document.getElementById(button.dataset.today);
+  input.value = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  // Counts as an edit, like typing would (the batch form's drafts listen for it)
+  input.dispatchEvent(new Event('input', { bubbles: true }));
 });
 
 // Autocomplete for a comma-separated input (Tags, Cities).
@@ -183,4 +185,17 @@ function setupCampaignSelect(selectId) {
   addButton.addEventListener('click', commit);
 
   tickedFirst();
+
+  return {
+    // Tick exactly these campaigns, adding any the list doesn't have yet:
+    // a restored draft can name one that was typed in but never saved.
+    setTicked(names) {
+      const wanted = new Set(names.map(n => n.toLowerCase()));
+      select.querySelectorAll('input[name="campaign"]').forEach(cb => {
+        cb.checked = wanted.has(cb.value.toLowerCase());
+      });
+      names.forEach(name => { if (!existingCheckbox(name)) addCampaign(name); });
+      tickedFirst();
+    },
+  };
 }
